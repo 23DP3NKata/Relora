@@ -29,4 +29,4 @@ public record RegisterCommand
     [param: MinLength(8)]
     [param: MaxLength(128)]
     string confirmPassword
-) : IRequest<AuthResult>;
+) : IRequest;
