@@ -1145,7 +1145,19 @@
         "loginFailed": "Login failed",
         "registerSuccess": "You have been successfully registered.",
         "registrationFailed": "Registration failed",
-        "unexpectedError": "An unexpected error occurred"
+        "unexpectedError": "An unexpected error occurred",
+        "confirmEmailTitle": "Confirm your email",
+        "confirmEmailDescription": "We sent a 6-digit code to {email}. Enter it below or follow the link in the email.",
+        "codePlaceholder": "000000",
+        "confirmCode": "Confirm",
+        "resendCode": "Send code again",
+        "codeResent": "A new code has been sent.",
+        "codeInvalid": "The code is invalid or has expired.",
+        "forgotSent": "If an account with this email exists, we have sent a reset link.",
+        "sending": "Sending…",
+        "saving": "Saving…",
+        "resetLinkInvalid": "The link is invalid or has expired.",
+        "resetSuccess": "Your password has been changed. You can sign in now."
     },
     "profile": {
         "failed": "Failed to load profile.",

@@ -891,7 +891,19 @@
         "loginFailed": "Échec de la connexion",
         "registerSuccess": "Vous êtes inscrit avec succès.",
         "registrationFailed": "Échec de l’inscription",
-        "unexpectedError": "Une erreur inattendue est survenue"
+        "unexpectedError": "Une erreur inattendue est survenue",
+        "confirmEmailTitle": "Confirmez votre e-mail",
+        "confirmEmailDescription": "Nous avons envoyé un code à 6 chiffres à {email}. Saisissez-le ci-dessous ou suivez le lien dans l’e-mail.",
+        "codePlaceholder": "000000",
+        "confirmCode": "Confirmer",
+        "resendCode": "Renvoyer le code",
+        "codeResent": "Un nouveau code a été envoyé.",
+        "codeInvalid": "Le code est invalide ou a expiré.",
+        "forgotSent": "Si un compte existe avec cet e-mail, nous avons envoyé un lien de réinitialisation.",
+        "sending": "Envoi…",
+        "saving": "Enregistrement…",
+        "resetLinkInvalid": "Le lien est invalide ou a expiré.",
+        "resetSuccess": "Votre mot de passe a été modifié. Vous pouvez vous connecter."
     },
     "profile": {
         "failed": "Impossible de charger le profil.",
