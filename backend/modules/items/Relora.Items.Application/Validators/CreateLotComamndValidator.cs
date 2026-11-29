@@ -68,6 +68,7 @@ public sealed class CreateLotCommandValidator : AbstractValidator<CreateLotComma
             .MaximumLength(100);
 
         RuleFor(x => x.City)
+            .NotEmpty()
             .MaximumLength(30);
 
         RuleFor(x => x.Amount)

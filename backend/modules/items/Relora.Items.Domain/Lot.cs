@@ -600,7 +600,12 @@ public sealed class Lot : Entity<Guid>
         }
 
         Country = country.Trim();
-        City = string.IsNullOrWhiteSpace(city) ? null : city.Trim();
+        if (string.IsNullOrWhiteSpace(city))
+        {
+            throw new ArgumentException("City is required.");
+        }
+
+        City = city.Trim();
         AcquisitionYear = acquisitionYear;
         ProductionYear = productionYear;
         IsVintage = isVintage;
