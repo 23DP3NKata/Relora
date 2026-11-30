@@ -891,7 +891,19 @@
         "loginFailed": "Anmeldung fehlgeschlagen",
         "registerSuccess": "Sie wurden erfolgreich registriert.",
         "registrationFailed": "Registrierung fehlgeschlagen",
-        "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten"
+        "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten",
+        "confirmEmailTitle": "E-Mail bestätigen",
+        "confirmEmailDescription": "Wir haben einen 6-stelligen Code an {email} gesendet. Gib ihn unten ein oder folge dem Link in der E-Mail.",
+        "codePlaceholder": "000000",
+        "confirmCode": "Bestätigen",
+        "resendCode": "Code erneut senden",
+        "codeResent": "Ein neuer Code wurde gesendet.",
+        "codeInvalid": "Der Code ist ungültig oder abgelaufen.",
+        "forgotSent": "Falls ein Konto mit dieser E-Mail existiert, haben wir einen Link zum Zurücksetzen gesendet.",
+        "sending": "Wird gesendet…",
+        "saving": "Wird gespeichert…",
+        "resetLinkInvalid": "Der Link ist ungültig oder abgelaufen.",
+        "resetSuccess": "Dein Passwort wurde geändert. Du kannst dich jetzt anmelden."
     },
     "profile": {
         "failed": "Profil konnte nicht geladen werden.",

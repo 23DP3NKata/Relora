@@ -27,6 +27,7 @@ public sealed class ReloraDbContext : DbContext
     public DbSet<OrderDispute> OrderDisputes => Set<OrderDispute>();
     public DbSet<OrderDisputeEvidence> OrderDisputeEvidence => Set<OrderDisputeEvidence>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+    public DbSet<EmailCode> EmailCodes => Set<EmailCode>();
     public DbSet<SupportRequest> SupportRequests => Set<SupportRequest>();
 
     public ReloraDbContext(DbContextOptions<ReloraDbContext> options) : base(options)

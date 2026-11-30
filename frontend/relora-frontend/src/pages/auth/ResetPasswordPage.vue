@@ -1,10 +1,52 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
+import { reactive, ref } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
+import axios from 'axios'
+import { useI18n } from 'vue-i18n'
+import { toast } from 'vue-sonner'
 import Button from '@/components/ui/button/Button.vue'
 import Input from '@/components/ui/input/Input.vue'
 import { useLocalePath } from '@/composables/useLocalePath'
+import { useAuthStore } from '@/stores/authStore'
 
+const route = useRoute()
+const router = useRouter()
+const { t } = useI18n()
 const localePath = useLocalePath()
+const authStore = useAuthStore()
+const isSubmitting = ref(false)
+const values = reactive({ password: '', confirmPassword: '' })
+const errors = reactive({ password: '', confirmPassword: '', form: '' })
+
+// Token comes from the link in the email
+const token = typeof route.query.token === 'string' ? route.query.token : ''
+
+const handleSubmit = async (): Promise<void> => {
+  if (isSubmitting.value) return
+
+  errors.form = ''
+  errors.password = values.password.length < 6 ? t('auth.passwordLength') : ''
+  errors.confirmPassword = values.confirmPassword !== values.password ? t('auth.passwordMismatch') : ''
+  if (errors.password || errors.confirmPassword) return
+
+  if (!token) {
+    errors.form = t('auth.resetLinkInvalid')
+    return
+  }
+
+  isSubmitting.value = true
+  try {
+    await authStore.resetPassword(token, values.password, values.confirmPassword)
+    toast.success(t('auth.resetSuccess'), { position: 'bottom-right' })
+    await router.push(localePath('/login'))
+  } catch (error) {
+    if (axios.isAxiosError(error) && error.response?.status === 400) errors.form = t('auth.resetLinkInvalid')
+    else if (axios.isAxiosError(error) && error.response?.status === 429) errors.form = t('auth.tooManyAttempts')
+    else errors.form = t('auth.unexpectedError')
+  } finally {
+    isSubmitting.value = false
+  }
+}
 </script>
 
 <template>
@@ -35,13 +77,20 @@ const localePath = useLocalePath()
             </p>
           </div>
 
-          <form action="#" method="POST" class="mt-8 space-y-5">
+          <form novalidate class="mt-8 space-y-5" @submit.prevent="handleSubmit">
+            <p v-if="errors.form" role="alert" class="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+              {{ errors.form }}
+            </p>
+
             <div>
               <label for="password" class="block text-sm font-medium text-black">
                 {{ $t('auth.newPassword') }}
               </label>
               <div class="mt-2">
                 <Input
+                  v-model="values.password"
+                  :class="errors.password ? 'border-red-600 bg-red-50 focus:border-red-600' : ''"
+                  :disabled="isSubmitting"
                   id="password"
                   type="password"
                   name="password"
@@ -50,6 +99,7 @@ const localePath = useLocalePath()
                   :placeholder="$t('auth.newPasswordPlaceholder')"
                   class="block h-12 w-full rounded-2xl border border-black/10 bg-neutral-100 px-4 text-black placeholder:text-black/35 focus:border-black focus:bg-white focus:outline-none"
                 />
+                <p v-if="errors.password" class="mt-2 text-sm text-red-700" aria-live="polite">{{ errors.password }}</p>
               </div>
             </div>
 
@@ -59,6 +109,9 @@ const localePath = useLocalePath()
               </label>
               <div class="mt-2">
                 <Input
+                  v-model="values.confirmPassword"
+                  :class="errors.confirmPassword ? 'border-red-600 bg-red-50 focus:border-red-600' : ''"
+                  :disabled="isSubmitting"
                   id="confirmPassword"
                   type="password"
                   name="confirmPassword"
@@ -67,15 +120,17 @@ const localePath = useLocalePath()
                   :placeholder="$t('auth.repeatNewPasswordPlaceholder')"
                   class="block h-12 w-full rounded-2xl border border-black/10 bg-neutral-100 px-4 text-black placeholder:text-black/35 focus:border-black focus:bg-white focus:outline-none"
                 />
+                <p v-if="errors.confirmPassword" class="mt-2 text-sm text-red-700" aria-live="polite">{{ errors.confirmPassword }}</p>
               </div>
             </div>
 
             <div class="pt-2">
               <Button
                 type="submit"
+                :disabled="isSubmitting"
                 class="flex h-12 w-full items-center justify-center rounded-full bg-black px-5 text-sm font-medium text-white transition hover:bg-black/90"
               >
-                {{ $t('auth.saveNewPassword') }}
+                {{ $t(isSubmitting ? 'auth.saving' : 'auth.saveNewPassword') }}
               </Button>
             </div>
           </form>

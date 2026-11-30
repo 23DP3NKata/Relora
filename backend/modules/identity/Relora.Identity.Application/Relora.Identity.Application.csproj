@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\persistance\Relora.Persistance\Relora.Persistance.csproj" />
+    <ProjectReference Include="..\..\..\shared\Relora.Shared.Application\Relora.Shared.Application.csproj" />
     <ProjectReference Include="..\..\..\shared\Relora.Shared.Domain\Relora.Shared.Domain.csproj" />
     <ProjectReference Include="..\Relora.Identity.Domain\Relora.Identity.Domain.csproj" />
   </ItemGroup>

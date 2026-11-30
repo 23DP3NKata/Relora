@@ -17,6 +17,8 @@ public class UserRepository(ReloraDbContext context) : IUserRepository
     public async Task ChangePasswordAsync(User user, string passwordHash, CancellationToken cancellationToken)
     {
         user.ChangePassword(passwordHash);
+        // The user may be loaded without tracking, so attach it to save the change
+        _context.Users.Update(user);
         var tokens = await _context.RefreshTokens
             .Where(token => token.UserId == user.Id && token.RevokedAtUtc == null)
             .ToListAsync(cancellationToken);

@@ -2,8 +2,10 @@
 import Button from '@/components/ui/button/Button.vue'
 import Input from '@/components/ui/input/Input.vue'
 import { LoaderCircle } from 'lucide-vue-next'
-import { reactive, ref } from 'vue'
-import { RouterLink, useRouter } from 'vue-router'
+import { onMounted, reactive, ref } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
+import axios from 'axios'
+import ConfirmEmailModal from '@/components/modals/ConfirmEmailModal.vue'
 import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/stores/authStore'
 import { toast } from 'vue-sonner'
@@ -11,6 +13,7 @@ import { useLocalePath } from '@/composables/useLocalePath'
 import { useAuthValidation } from '@/composables/useAuthValidation'
 
 const router = useRouter()
+const route = useRoute()
 const localePath = useLocalePath()
 const { t } = useI18n()
 const authStore = useAuthStore()
@@ -19,6 +22,10 @@ const isSubmitting = ref(false)
 const values = reactive({ username: '', email: '', password: '', confirmPassword: '' })
 const { errors, touched, errorMessage, validate, edit, submit, showError } = useAuthValidation(values)
 
+const showCodeModal = ref(false)
+const codeError = ref('')
+
+// Step 1: send the code to the email
 const handleRegister = async (): Promise<void> => {
   if (isSubmitting.value) return
   isSubmitting.value = true
@@ -26,18 +33,68 @@ const handleRegister = async (): Promise<void> => {
   try {
     if (!await submit(form.value)) return
     await authStore.register(values.username, values.email, values.password, values.confirmPassword)
-    await router.push(localePath('/home'))
-    toast.success(t('auth.registerSuccess'), { position: 'bottom-right' })
+    codeError.value = ''
+    showCodeModal.value = true
   } catch (error) {
     await showError(error, form.value)
   } finally {
     isSubmitting.value = false
   }
 }
+
+// Step 2: check the code and create the account
+const confirmCode = async (email: string, code: string): Promise<void> => {
+  if (isSubmitting.value) return
+  isSubmitting.value = true
+  codeError.value = ''
+
+  try {
+    await authStore.confirmRegistration(email, code)
+    showCodeModal.value = false
+    await router.push(localePath('/home'))
+    toast.success(t('auth.registerSuccess'), { position: 'bottom-right' })
+  } catch (error) {
+    codeError.value = axios.isAxiosError(error) && error.response?.status === 400
+      ? t('auth.codeInvalid')
+      : t('auth.unexpectedError')
+    // Opened from the email link, the modal is not visible
+    if (!showCodeModal.value) toast.error(codeError.value, { position: 'bottom-right' })
+  } finally {
+    isSubmitting.value = false
+  }
+}
+
+const resendCode = async (): Promise<void> => {
+  try {
+    await authStore.register(values.username, values.email, values.password, values.confirmPassword)
+    toast.success(t('auth.codeResent'), { position: 'bottom-right' })
+  } catch {
+    codeError.value = t('auth.unexpectedError')
+  }
+}
+
+// Confirmation link from the email: /register?email=...&code=...
+onMounted(() => {
+  const email = route.query.email
+  const code = route.query.code
+  if (typeof email === 'string' && typeof code === 'string') {
+    confirmCode(email, code)
+  }
+})
 </script>
 
 <template>
   <div class="min-h-screen bg-white px-4 py-6 sm:px-6 lg:px-8">
+    <ConfirmEmailModal
+      v-if="showCodeModal"
+      :email="values.email"
+      :error="codeError"
+      :is-loading="isSubmitting"
+      @cancel="showCodeModal = false"
+      @confirm="code => confirmCode(values.email, code)"
+      @resend="resendCode"
+    />
+
     <div class="mx-auto flex min-h-[calc(100vh-3rem)] max-w-5xl overflow-hidden rounded-[32px] border border-black/10 bg-white">
       <div class="flex w-full flex-col lg:flex-row">
         <section class="flex w-full items-center justify-center px-6 py-10 sm:px-10 lg:w-[48%] lg:px-12 xl:px-16">

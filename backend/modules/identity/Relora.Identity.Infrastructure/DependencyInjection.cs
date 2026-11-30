@@ -42,6 +42,7 @@ public static class DependencyInjection
 
         services.AddScoped<ITokenProvider, TokenProvider>();
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IEmailCodeRepository, EmailCodeRepository>();
         services.AddScoped<IPasswordHasher, PasswordHasher>();
 
         services
