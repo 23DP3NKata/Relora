@@ -44,6 +44,7 @@ const {
   isSubmitting,
   isUploadingPhotos,
   errorMessage,
+  fieldErrors,
   successMessage,
   handleStart,
   handleFilesSelected,
@@ -183,6 +184,7 @@ function manageListings() {
         :size-options="SIZE_OPTIONS"
         :colors="lookups?.colors ?? []"
         :materials="lookups?.materials ?? []"
+        :errors="fieldErrors"
       />
 
       <SellMeasurementsStep
@@ -195,6 +197,7 @@ function manageListings() {
         v-else-if="currentStep === 'pricing'"
         :form="form"
         :currency-options="['EUR']"
+        :errors="fieldErrors"
       />
 
       <SellReviewStep

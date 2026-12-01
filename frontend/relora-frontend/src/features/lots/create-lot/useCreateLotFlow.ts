@@ -1,4 +1,4 @@
-import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue"
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue"
 import { useRouter } from "vue-router"
 import { useI18n } from "vue-i18n"
 
@@ -6,6 +6,7 @@ import { lookupService } from "@/app/services/lookupService"
 import { mediaService } from "@/app/services/mediaService"
 import { itemService } from "@/app/services/lotService"
 import { useLocalePath } from "@/composables/useLocalePath"
+import { getMaterialsPercentError } from "@/features/lots/create-lot/validation"
 import {
   DEFAULT_CREATE_LOT_FORM,
   SELL_STEPS,
@@ -174,6 +175,7 @@ export const useCreateLotFlow = () => {
   const handleStart = () => {
     clearMessages()
     currentStepIndex.value = 1
+    scrollToTop()
   }
 
   const syncPhotoState = () => {
@@ -364,247 +366,179 @@ export const useCreateLotFlow = () => {
     syncPhotoState()
   }
 
-  const validateVintage = (): boolean => {
-    if (!form.isVintage) {
-      return true
-    }
+  // Errors of the current step by field name, they are shown under the inputs
+  const fieldErrors = reactive<Record<string, string>>({})
+  const showFieldErrors = ref(false)
 
+  const collectStepErrors = (step: SellStepKey): Record<string, string> => {
+    const errors: Record<string, string> = {}
     const currentYear = new Date().getFullYear()
 
-    if (form.productionYear && currentYear - form.productionYear < VINTAGE_MIN_AGE_YEARS) {
-      errorMessage.value = t("sell.vintageTooYoung", { count: VINTAGE_MIN_AGE_YEARS })
-      return false
+    if (step === "category") {
+      if (!form.department) errors.department = t("sell.departmentRequired")
+      else if (!form.rootCategoryId) errors.rootCategory = t("sell.rootCategoryRequired")
+      else if (!form.categoryId) errors.category = t("sell.subcategoryRequired")
     }
 
-    if (!form.productionYear && !form.vintageNotes.trim()) {
-      errorMessage.value = t("sell.vintageNotesRequired")
-      return false
+    if (step === "details") {
+      const title = form.title.trim()
+      if (!title) errors.title = t("sell.titleRequired")
+      else if (title.length < 5 || title.length > 120) errors.title = t("sell.titleLength")
+
+      const brand = form.brand.trim()
+      if (!brand) errors.brand = t("sell.brandRequired")
+      else if (brand.length < 2 || brand.length > 80) errors.brand = t("sell.brandLength")
+
+      if (form.condition === null) errors.condition = t("sell.conditionRequired")
+      if (form.size === null) errors.size = t("sell.sizeRequired")
+      if (!form.primaryColorId) errors.primaryColorId = t("sell.colorRequired")
+
+      const selectedMaterialIds = form.materials
+        .map((material) => material.materialId)
+        .filter(Boolean)
+      const percentKey = getMaterialsPercentError(form.materials)
+
+      if (selectedMaterialIds.length > 3) errors.materials = t("sell.materialsLimit")
+      else if (new Set(selectedMaterialIds).size !== selectedMaterialIds.length) errors.materials = t("sell.materialDuplicate")
+      else if (percentKey) errors.materials = t(percentKey)
+
+      const description = form.description.trim()
+      if (!description) errors.description = t("sell.descriptionRequired")
+      else if (description.length < MIN_DESCRIPTION_LENGTH) {
+        errors.description = t("sell.descriptionTooShort", { count: MIN_DESCRIPTION_LENGTH })
+      }
+
+      if (!form.country.trim()) errors.country = t("sell.countryRequired")
+
+      const city = form.city.trim()
+      if (!city) errors.city = t("sell.cityRequired")
+      else if (city.length > 30) errors.city = t("sell.cityTooLong")
+
+      const productionYear = form.productionYear
+      const acquisitionYear = form.acquisitionYear
+
+      if (
+        typeof productionYear === "number" &&
+        (!Number.isInteger(productionYear) || productionYear < MIN_PRODUCTION_YEAR || productionYear > currentYear)
+      ) {
+        errors.productionYear = t("sell.productionYearRange", { min: MIN_PRODUCTION_YEAR, max: currentYear })
+      }
+
+      if (
+        typeof acquisitionYear === "number" &&
+        (!Number.isInteger(acquisitionYear) || acquisitionYear < MIN_ACQUISITION_YEAR || acquisitionYear > currentYear)
+      ) {
+        errors.acquisitionYear = t("sell.acquisitionYearRange", { min: MIN_ACQUISITION_YEAR, max: currentYear })
+      } else if (
+        typeof productionYear === "number" &&
+        typeof acquisitionYear === "number" &&
+        acquisitionYear < productionYear
+      ) {
+        errors.acquisitionYear = t("sell.acquisitionBeforeProduction")
+      }
+
+      if (form.isVintage) {
+        if (form.productionYear && currentYear - form.productionYear < VINTAGE_MIN_AGE_YEARS) {
+          errors.productionYear = t("sell.vintageTooYoung", { count: VINTAGE_MIN_AGE_YEARS })
+        }
+
+        if (!form.productionYear && !form.vintageNotes.trim()) {
+          errors.vintageNotes = t("sell.vintageNotesRequired")
+        }
+      }
     }
 
-    return true
-  }
-
-  const validateYears = (): boolean => {
-    const currentYear = new Date().getFullYear()
-    const productionYear = form.productionYear
-    const acquisitionYear = form.acquisitionYear
-
-    if (
-      typeof productionYear === "number" &&
-      (!Number.isInteger(productionYear) || productionYear < MIN_PRODUCTION_YEAR || productionYear > currentYear)
-    ) {
-      errorMessage.value = t("sell.productionYearRange", {
-        min: MIN_PRODUCTION_YEAR,
-        max: currentYear,
-      })
-      return false
+    if (step === "measurements") {
+      if (form.measurements.some((measurement) => measurement.value <= 0)) {
+        errors.measurements = t("sell.measurementsPositive")
+      }
     }
 
-    if (
-      typeof acquisitionYear === "number" &&
-      (!Number.isInteger(acquisitionYear) || acquisitionYear < MIN_ACQUISITION_YEAR || acquisitionYear > currentYear)
-    ) {
-      errorMessage.value = t("sell.acquisitionYearRange", {
-        min: MIN_ACQUISITION_YEAR,
-        max: currentYear,
-      })
-      return false
+    if (step === "photos") {
+      syncPhotoState()
+
+      if (uploadedPhotoKeys.value.length < MIN_PHOTOS) {
+        errors.photos = t("sell.uploadMinimumPhotos", { count: MIN_PHOTOS })
+      } else if (uploadedPhotoKeys.value.length > MAX_PHOTOS) {
+        errors.photos = t("sell.maxPhotosError", { count: MAX_PHOTOS })
+      } else if (isUploadingPhotos.value) {
+        errors.photos = t("sell.waitUploads")
+      } else if (photos.value.some((photo) => !photo.key || photo.uploadStatus === "failed")) {
+        errors.photos = t("sell.photosPending")
+      }
     }
 
-    if (
-      typeof productionYear === "number" &&
-      typeof acquisitionYear === "number" &&
-      acquisitionYear < productionYear
-    ) {
-      errorMessage.value = t("sell.acquisitionBeforeProduction")
-      return false
+    if (step === "pricing") {
+      if (form.amount === null || Number.isNaN(form.amount)) errors.amount = t("sell.amountRequired")
+      else if (form.amount <= 0) errors.amount = t("sell.amountPositive")
+
+      if (!form.currency.trim()) errors.currency = t("sell.currencyRequired")
+
+      if (form.shippingPrice === null || Number.isNaN(form.shippingPrice)) errors.shippingPrice = t("sell.shippingPriceRequired")
+      else if (form.shippingPrice < 0) errors.shippingPrice = t("sell.shippingPricePositive")
+
+      if (!form.shippingCurrency.trim()) errors.shippingCurrency = t("sell.shippingCurrencyRequired")
+      if (!form.shippingOriginCountry.trim()) errors.shippingOriginCountry = t("sell.shippingOriginRequired")
+      if (!form.shipsToCountries.trim()) errors.shipsToCountries = t("sell.shippingDestinationRequired")
+
+      if (!(form.shippingHandlingDays >= 1 && form.shippingHandlingDays <= 30)) {
+        errors.shippingHandlingDays = t("sell.handlingRange")
+      }
     }
 
-    return true
+    return errors
   }
 
   const validateCurrentStep = (): boolean => {
-    errorMessage.value = ""
+    const errors = collectStepErrors(currentStep.value)
+    const messages = Object.values(errors)
 
-    switch (currentStep.value) {
-      case "category":
-        if (!form.department) {
-          errorMessage.value = t("sell.departmentRequired")
-          return false
-        }
+    Object.keys(fieldErrors).forEach((key) => delete fieldErrors[key])
+    Object.assign(fieldErrors, errors)
 
-        if (!form.rootCategoryId) {
-          errorMessage.value = t("sell.rootCategoryRequired")
-          return false
-        }
+    // Details and pricing show errors under the fields, other steps only have the banner
+    const hasInlineFields = currentStep.value === "details" || currentStep.value === "pricing"
+    errorMessage.value = messages.length === 0
+      ? ""
+      : hasInlineFields ? t("sell.checkFields") : (messages[0] ?? "")
 
-        if (!form.categoryId) {
-          errorMessage.value = t("sell.subcategoryRequired")
-          return false
-        }
+    return messages.length === 0
+  }
 
-        return true
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" })
+  }
 
-      case "details":
-        if (!form.title.trim()) {
-          errorMessage.value = t("sell.titleRequired")
-          return false
-        }
+  // Scrolls to the first field with an error, or to the top where the banner is
+  const scrollToError = async () => {
+    await nextTick()
+    const firstError = document.querySelector("[data-field-error]")
 
-        if (!form.brand.trim()) {
-          errorMessage.value = t("sell.brandRequired")
-          return false
-        }
-
-        if (form.condition === null) {
-          errorMessage.value = t("sell.conditionRequired")
-          return false
-        }
-
-        if (form.size === null) {
-          errorMessage.value = t("sell.sizeRequired")
-          return false
-        }
-
-        if (!form.primaryColorId) {
-          errorMessage.value = t("sell.colorRequired")
-          return false
-        }
-
-        const selectedMaterialIds = form.materials
-          .map((material) => material.materialId)
-          .filter(Boolean)
-
-        if (selectedMaterialIds.length > 3) {
-          errorMessage.value = t("sell.materialsLimit")
-          return false
-        }
-
-        if (new Set(selectedMaterialIds).size !== selectedMaterialIds.length) {
-          errorMessage.value = t("sell.materialDuplicate")
-          return false
-        }
-
-        if (!form.description.trim()) {
-          errorMessage.value = t("sell.descriptionRequired")
-          return false
-        }
-
-        if (form.description.trim().length < MIN_DESCRIPTION_LENGTH) {
-          errorMessage.value = t("sell.descriptionTooShort", { count: MIN_DESCRIPTION_LENGTH })
-          return false
-        }
-
-        if (!form.country.trim()) {
-          errorMessage.value = t("sell.countryRequired")
-          return false
-        }
-
-        if (!validateYears()) {
-          return false
-        }
-
-        if (!validateVintage()) {
-          return false
-        }
-
-        return true
-
-      case "measurements":
-        if (form.measurements.some((measurement) => measurement.value <= 0)) {
-          errorMessage.value = t("sell.measurementsPositive")
-          return false
-        }
-
-        return true
-
-      case "photos":
-        syncPhotoState()
-
-        if (uploadedPhotoKeys.value.length < MIN_PHOTOS) {
-          errorMessage.value = t("sell.uploadMinimumPhotos", { count: MIN_PHOTOS })
-          return false
-        }
-
-        if (uploadedPhotoKeys.value.length > MAX_PHOTOS) {
-          errorMessage.value = t("sell.maxPhotosError", { count: MAX_PHOTOS })
-          return false
-        }
-
-        if (isUploadingPhotos.value) {
-          errorMessage.value = t("sell.waitUploads")
-          return false
-        }
-
-        if (photos.value.some((photo) => !photo.key || photo.uploadStatus === "failed")) {
-          errorMessage.value = t("sell.photosPending")
-          return false
-        }
-
-        return true
-
-      case "pricing":
-        if (form.amount === null || Number.isNaN(form.amount)) {
-          errorMessage.value = t("sell.amountRequired")
-          return false
-        }
-
-        if (form.amount <= 0) {
-          errorMessage.value = t("sell.amountPositive")
-          return false
-        }
-
-        if (!form.currency.trim()) {
-          errorMessage.value = t("sell.currencyRequired")
-          return false
-        }
-
-        if (form.shippingPrice === null || Number.isNaN(form.shippingPrice)) {
-          errorMessage.value = t("sell.shippingPriceRequired")
-          return false
-        }
-
-        if (form.shippingPrice < 0) {
-          errorMessage.value = t("sell.shippingPricePositive")
-          return false
-        }
-
-        if (!form.shippingCurrency.trim()) {
-          errorMessage.value = t("sell.shippingCurrencyRequired")
-          return false
-        }
-
-        if (!form.shippingOriginCountry.trim()) {
-          errorMessage.value = t("sell.shippingOriginRequired")
-          return false
-        }
-
-        if (!form.shipsToCountries.trim()) {
-          errorMessage.value = t("sell.shippingDestinationRequired")
-          return false
-        }
-
-        if (form.shippingHandlingDays < 1 || form.shippingHandlingDays > 30) {
-          errorMessage.value = t("sell.handlingRange")
-          return false
-        }
-
-        return true
-
-      default:
-        return true
+    if (firstError) {
+      firstError.scrollIntoView({ behavior: "smooth", block: "center" })
+    } else {
+      scrollToTop()
     }
+  }
+
+  const clearFieldErrors = () => {
+    showFieldErrors.value = false
+    Object.keys(fieldErrors).forEach((key) => delete fieldErrors[key])
   }
 
   const goToNextStep = () => {
     successMessage.value = ""
 
     if (!validateCurrentStep()) {
+      showFieldErrors.value = true
+      void scrollToError()
       return
     }
 
     if (currentStepIndex.value < SELL_STEPS.length - 1) {
       currentStepIndex.value += 1
+      clearFieldErrors()
+      scrollToTop()
     }
   }
 
@@ -613,6 +547,8 @@ export const useCreateLotFlow = () => {
 
     if (currentStepIndex.value > 0) {
       currentStepIndex.value -= 1
+      clearFieldErrors()
+      scrollToTop()
     }
   }
 
@@ -719,6 +655,8 @@ export const useCreateLotFlow = () => {
     const previousStepIndex = currentStepIndex.value
 
     if (!validateReadyToSubmit()) {
+      showFieldErrors.value = true
+      void scrollToError()
       return
     }
 
@@ -738,6 +676,13 @@ export const useCreateLotFlow = () => {
       isSubmitting.value = false
     }
   }
+
+  // After the first failed attempt errors update while the user types
+  watch([form, photos], () => {
+    if (showFieldErrors.value) {
+      validateCurrentStep()
+    }
+  }, { deep: true })
 
   watch(
     () => form.department,
@@ -801,6 +746,7 @@ export const useCreateLotFlow = () => {
     isSubmitting,
     isUploadingPhotos,
     errorMessage,
+    fieldErrors,
     successMessage,
     handleStart,
     handleFilesSelected,
