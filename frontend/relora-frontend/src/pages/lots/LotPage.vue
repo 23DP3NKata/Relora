@@ -14,6 +14,7 @@ import {
   type BidPlacedEvent,
 } from '@/app/services/auctionRealtimeService'
 import { bidService, type Bid } from '@/app/services/bidService'
+import ConfirmBidModal from '@/components/modals/ConfirmBidModal.vue'
 import { useAuthStore } from '@/stores/authStore'
 import type { AuctionDetails } from '@/types/auction'
 import type { Lot } from '@/types/lot'
@@ -46,6 +47,7 @@ const errorMessage = ref('')
 const bidError = ref('')
 const bidSuccess = ref('')
 const bidAmount = ref<number | null>(null)
+const isBidConfirmOpen = ref(false)
 
 const selectedImageIndex = ref(0)
 const isGalleryOpen = ref(false)
@@ -303,18 +305,6 @@ const materialsLabel = computed(() => {
     .join(', ')
 })
 
-const proofStatusLabel = computed(() => {
-  const status = lot.value?.proofStatus
-
-  if (!status || status === 'NotProvided') {
-    return ''
-  }
-
-  const key = `lot.proofStatus.${status}`
-
-  return te(key) ? t(key) : status
-})
-
 const detailRows = computed(() => {
   const currentLot = lot.value
 
@@ -377,10 +367,6 @@ const detailRows = computed(() => {
       value: currentLot.isVintage
         ? t('lot.vintageConfirmed')
         : '',
-    },
-    {
-      label: t('lot.proofOfOrigin'),
-      value: proofStatusLabel.value,
     },
     {
       label: t('lot.style'),
@@ -1082,6 +1068,28 @@ const loadLot = async () => {
   }
 }
 
+// pirms likmes parāda logu ar brīdinājumu
+const openBidConfirm = () => {
+  bidError.value = ''
+  bidSuccess.value = ''
+
+  if (!canBid.value || !auction.value?.auctionId || !lot.value) {
+    bidError.value = t('lot.biddingUnavailable')
+    return
+  }
+
+  if (
+    bidAmount.value === null ||
+    Number.isNaN(bidAmount.value) ||
+    bidAmount.value <= 0
+  ) {
+    bidError.value = t('lot.validBidRequired')
+    return
+  }
+
+  isBidConfirmOpen.value = true
+}
+
 const submitBid = async () => {
   bidError.value = ''
   bidSuccess.value = ''
@@ -1118,6 +1126,7 @@ const submitBid = async () => {
     bidError.value = getApiErrorMessage(error, t('lot.bidFailed'))
   } finally {
     isBidSubmitting.value = false
+    isBidConfirmOpen.value = false
   }
 }
 
@@ -1404,11 +1413,20 @@ onBeforeUnmount(() => {
                   !bidAmount ||
                   bidAmount <= 0
                 "
-                @click="submitBid"
+                @click="openBidConfirm"
               >
                 {{ isBidSubmitting ? $t('lot.placingBid') : $t('lot.placeBid') }}
               </button>
             </div>
+
+            <ConfirmBidModal
+              v-if="isBidConfirmOpen && lot"
+              :lot-title="lot.title"
+              :amount-label="formatMoney(bidAmount, lot.currency)"
+              :is-loading="isBidSubmitting"
+              @cancel="isBidConfirmOpen = false"
+              @confirm="submitBid"
+            />
 
             <p
               v-if="!isAuthenticated"

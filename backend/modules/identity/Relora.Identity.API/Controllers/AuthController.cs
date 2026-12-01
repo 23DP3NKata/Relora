@@ -33,10 +33,40 @@ public sealed class AuthController(IMediator mediator, ICookieFactory cookieFact
     /// <returns>A task that returns the operation result.</returns>
     public async Task<ActionResult> Register([FromBody] RegisterCommand command, CancellationToken cancellationToken)
     {
+        await _mediator.Send(command, cancellationToken);
+
+        return Ok();
+    }
+
+    [HttpPost("register/confirm")]
+    [AllowAnonymous]
+    [EnableRateLimiting("AuthLoginPolicy")]
+    public async Task<ActionResult> ConfirmRegistration([FromBody] ConfirmRegistrationCommand command, CancellationToken cancellationToken)
+    {
         var result = await _mediator.Send(command, cancellationToken);
 
         _cookieFactory.SetAccessTokenCookie(Response, result.AccessToken);
         _cookieFactory.SetRefreshTokenCookie(Response, result.RefreshToken);
+
+        return Ok();
+    }
+
+    [HttpPost("forgot-password")]
+    [AllowAnonymous]
+    [EnableRateLimiting("AuthRegisterPolicy")]
+    public async Task<ActionResult> ForgotPassword([FromBody] ForgotPasswordCommand command, CancellationToken cancellationToken)
+    {
+        await _mediator.Send(command, cancellationToken);
+
+        return Ok();
+    }
+
+    [HttpPost("reset-password")]
+    [AllowAnonymous]
+    [EnableRateLimiting("AuthLoginPolicy")]
+    public async Task<ActionResult> ResetPassword([FromBody] ResetPasswordCommand command, CancellationToken cancellationToken)
+    {
+        await _mediator.Send(command, cancellationToken);
 
         return Ok();
     }

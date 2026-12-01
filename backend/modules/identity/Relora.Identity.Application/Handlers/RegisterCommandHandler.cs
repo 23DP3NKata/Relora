@@ -8,25 +8,30 @@ using Relora.Identity.Application.Commands;
 using Relora.Identity.Application.Interfaces;
 using Relora.Identity.Application.Models;
 using Relora.Identity.Domain;
+using Relora.Identity.Application.Services;
+using Relora.Shared.Application.Emails;
 using Relora.Shared.Domain.Exceptions;
 
 using MediatR;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Configuration;
 
 namespace Relora.Identity.Application.Handlers;
 /// <summary>
 /// Represents the register command handler class.
 /// </summary>
 public sealed class RegisterCommandHandler(
-    ITokenProvider tokenProvider,
     IPasswordHasher passwordHasher,
     IUserRepository userRepository,
-    IRefreshTokenRepository refreshTokenRepository) : IRequestHandler<RegisterCommand, AuthResult>
+    IEmailCodeRepository emailCodeRepository,
+    IEmailSender emailSender,
+    IConfiguration configuration) : IRequestHandler<RegisterCommand>
 {
-    private readonly ITokenProvider _tokenProvider = tokenProvider;
     private readonly IPasswordHasher _passwordHasher = passwordHasher;
     private readonly IUserRepository _userRepository = userRepository;
-    private readonly IRefreshTokenRepository _refreshTokenRepository = refreshTokenRepository;
+    private readonly IEmailCodeRepository _emailCodeRepository = emailCodeRepository;
+    private readonly IEmailSender _emailSender = emailSender;
+    private readonly IConfiguration _configuration = configuration;
 
     /// <summary>
     /// Handles the operation.
@@ -34,7 +39,7 @@ public sealed class RegisterCommandHandler(
     /// <param name="request">Input data for the operation.</param>
     /// <param name="cancellationToken">Cancellation token for the operation.</param>
     /// <returns>A task that returns the operation result.</returns>
-    public async Task<AuthResult> Handle(RegisterCommand request, CancellationToken cancellationToken)
+    public async Task Handle(RegisterCommand request, CancellationToken cancellationToken)
     {
         if (string.IsNullOrEmpty(request.email))
         {
@@ -75,17 +80,27 @@ public sealed class RegisterCommandHandler(
 
         var hashedPassword = _passwordHasher.HashPassword(request.password);
 
-        var user = User.Create(request.username, request.email, hashedPassword, request.username);
+        // The account is created only after the email is confirmed
+        var code = CodeHelper.NewShortCode();
+        var emailCode = new EmailCode(
+            request.email,
+            EmailCode.RegisterPurpose,
+            CodeHelper.Hash(code),
+            DateTime.UtcNow.AddMinutes(15),
+            request.username,
+            hashedPassword);
 
-        await _userRepository.AddUserAsync(user);
+        await _emailCodeRepository.ReplaceAsync(emailCode);
 
-        var accessToken =  _tokenProvider.GenerateAccessToken(user);
-        var refreshTokenValue =  _tokenProvider.GenerateRefreshToken();
+        var link = $"{_configuration["PublicSite:Url"]}/en/register?email={Uri.EscapeDataString(request.email)}&code={code}";
 
-        var refreshToken = RefreshToken.Create(user.Id, refreshTokenValue, DateTime.UtcNow.AddDays(7));
+        var body = $"""
+            <p>Your Relora confirmation code:</p>
+            <p style="font-size:24px;font-weight:bold;letter-spacing:4px;">{code}</p>
+            <p>Or confirm your email by following <a href="{link}">this link</a>.</p>
+            <p style="color:#6b7280;font-size:12px;">The code is valid for 15 minutes.</p>
+            """;
 
-        await _refreshTokenRepository.AddRefreshToken(refreshToken);
-
-        return new AuthResult(accessToken, refreshTokenValue);
+        await _emailSender.SendAsync(request.email, "Confirm your Relora email", body, cancellationToken);
     }
 }

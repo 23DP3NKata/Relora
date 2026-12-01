@@ -40,7 +40,6 @@ import DesignersPage from '@/pages/designers/DesignersPage.vue'
 import FrequentlyAskedQuestions from '@/pages/info/FrequentlyAskedQuestions.vue'
 import SupportPage from '@/pages/info/SupportPage.vue'
 import BuyerProtectionPage from '@/pages/info/buy/BuyerProtectionPage.vue'
-import ReturnsPolicyPage from '@/pages/info/buy/ReturnsPolicyPage.vue'
 
 function localeHome(locale: AppLocale): string {
   return `/${locale}`
@@ -147,11 +146,6 @@ const routes = [
             path: 'buyer-protection',
             component: BuyerProtectionPage,
             meta: { seoKey: 'buyerProtection' },
-          },
-          {
-            path: 'returns-policy',
-            component: ReturnsPolicyPage,
-            meta: { seoKey: 'returnsPolicy' },
           },
           {
             path: 'cookie-policy',
@@ -322,6 +316,16 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
+  scrollBehavior(to, from, savedPosition) {
+    // back / forward button: go back to the old position
+    if (savedPosition) return savedPosition
+
+    // only query changed (filters, pages) - page handles scroll itself
+    if (to.path === from.path) return false
+
+    // new page always opens from the top, smooth if we were scrolled down
+    return { top: 0, behavior: 'smooth' }
+  },
 })
 
 router.beforeEach(async (to) => {

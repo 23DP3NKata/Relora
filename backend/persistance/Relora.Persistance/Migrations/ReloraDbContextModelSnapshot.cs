@@ -82,6 +82,50 @@ namespace Relora.Persistance.Migrations
                     b.ToTable("bids", (string)null);
                 });
 
+            modelBuilder.Entity("Relora.Identity.Domain.EmailCode", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Attempts")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("CodeHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<DateTime>("ExpiresAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("PasswordHash")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("Purpose")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("Username")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email", "Purpose");
+
+                    b.ToTable("email_codes", (string)null);
+                });
+
             modelBuilder.Entity("Relora.Identity.Domain.RefreshToken", b =>
                 {
                     b.Property<Guid>("Id")
@@ -481,86 +525,6 @@ namespace Relora.Persistance.Migrations
                     b.ToTable("pending_lot_media_uploads", (string)null);
                 });
 
-            modelBuilder.Entity("Relora.Items.Domain.PendingLotProofDocumentUpload", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAtUtc")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid>("DocumentTypeId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("MimeType")
-                        .IsRequired()
-                        .HasMaxLength(120)
-                        .HasColumnType("character varying(120)");
-
-                    b.Property<string>("OriginalFileName")
-                        .IsRequired()
-                        .HasMaxLength(240)
-                        .HasColumnType("character varying(240)");
-
-                    b.Property<Guid>("OwnerId")
-                        .HasColumnType("uuid");
-
-                    b.Property<long>("SizeBytes")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("StorageKey")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
-
-                    b.Property<uint>("xmin")
-                        .IsConcurrencyToken()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("xid")
-                        .HasColumnName("xmin");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CreatedAtUtc");
-
-                    b.HasIndex("OwnerId");
-
-                    b.HasIndex("StorageKey")
-                        .IsUnique();
-
-                    b.ToTable("pending_lot_proof_document_uploads", (string)null);
-                });
-
-            modelBuilder.Entity("Relora.Items.Domain.ProofDocumentType", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(80)
-                        .HasColumnType("character varying(80)");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("NameKey")
-                        .IsRequired()
-                        .HasMaxLength(160)
-                        .HasColumnType("character varying(160)");
-
-                    b.Property<int>("SortOrder")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Code")
-                        .IsUnique();
-
-                    b.ToTable("proof_document_types", (string)null);
-                });
-
             modelBuilder.Entity("Relora.Orders.Domain.Order", b =>
                 {
                     b.Property<Guid>("Id")
@@ -586,16 +550,6 @@ namespace Relora.Persistance.Migrations
                         .HasColumnType("character varying(3)");
 
                     b.Property<DateTime?>("DeliveredAtUtc")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime?>("DeliveryIssueAvailableFromUtc")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("DeliveryIssueReason")
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
-
-                    b.Property<DateTime?>("DeliveryIssueReportedAtUtc")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime?>("PaidAtUtc")
@@ -691,8 +645,6 @@ namespace Relora.Persistance.Migrations
                     b.HasIndex("BuyerId");
 
                     b.HasIndex("SellerId");
-
-                    b.HasIndex("Status", "DeliveryIssueReportedAtUtc");
 
                     b.HasIndex("Status", "PaymentDeadlineUtc");
 
@@ -811,14 +763,26 @@ namespace Relora.Persistance.Migrations
                         .HasMaxLength(5000)
                         .HasColumnType("character varying(5000)");
 
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
                     b.Property<string>("Subject")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uuid");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CreatedAt");
+
+                    b.HasIndex("Status");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("support_requests", (string)null);
                 });
@@ -960,12 +924,10 @@ namespace Relora.Persistance.Migrations
                             b1.Property<Guid>("Id")
                                 .HasColumnType("uuid");
 
-                            b1.Property<string>("Key")
-                                .IsRequired()
-                                .HasMaxLength(80)
-                                .HasColumnType("character varying(80)");
-
                             b1.Property<Guid>("LotId")
+                                .HasColumnType("uuid");
+
+                            b1.Property<Guid>("MeasurementDefinitionId")
                                 .HasColumnType("uuid");
 
                             b1.Property<string>("Unit")
@@ -978,13 +940,21 @@ namespace Relora.Persistance.Migrations
 
                             b1.HasKey("Id");
 
-                            b1.HasIndex("LotId", "Key")
+                            b1.HasIndex("MeasurementDefinitionId");
+
+                            b1.HasIndex("LotId", "MeasurementDefinitionId")
                                 .IsUnique();
 
                             b1.ToTable("lot_measurements", (string)null);
 
                             b1.WithOwner()
                                 .HasForeignKey("LotId");
+
+                            b1.HasOne("Relora.Items.Domain.MeasurementDefinition", null)
+                                .WithMany()
+                                .HasForeignKey("MeasurementDefinitionId")
+                                .OnDelete(DeleteBehavior.Restrict)
+                                .IsRequired();
                         });
 
                     b.OwnsMany("Relora.Items.Domain.Lot+LotMedia", "Media", b1 =>
@@ -1023,54 +993,6 @@ namespace Relora.Persistance.Migrations
                                 .IsUnique();
 
                             b1.ToTable("lot_media", (string)null);
-
-                            b1.WithOwner()
-                                .HasForeignKey("LotId");
-                        });
-
-                    b.OwnsMany("Relora.Items.Domain.Lot+LotProofDocument", "ProofDocuments", b1 =>
-                        {
-                            b1.Property<Guid>("Id")
-                                .HasColumnType("uuid");
-
-                            b1.Property<DateTime>("CreatedAtUtc")
-                                .HasColumnType("timestamp with time zone");
-
-                            b1.Property<Guid>("DocumentTypeId")
-                                .HasColumnType("uuid");
-
-                            b1.Property<Guid>("LotId")
-                                .HasColumnType("uuid");
-
-                            b1.Property<string>("MimeType")
-                                .IsRequired()
-                                .HasMaxLength(120)
-                                .HasColumnType("character varying(120)");
-
-                            b1.Property<string>("OriginalFileName")
-                                .IsRequired()
-                                .HasMaxLength(240)
-                                .HasColumnType("character varying(240)");
-
-                            b1.Property<Guid>("OwnerId")
-                                .HasColumnType("uuid");
-
-                            b1.Property<long>("SizeBytes")
-                                .HasColumnType("bigint");
-
-                            b1.Property<string>("StorageKey")
-                                .IsRequired()
-                                .HasMaxLength(500)
-                                .HasColumnType("character varying(500)");
-
-                            b1.HasKey("Id");
-
-                            b1.HasIndex("OwnerId");
-
-                            b1.HasIndex("LotId", "StorageKey")
-                                .IsUnique();
-
-                            b1.ToTable("lot_proof_documents", (string)null);
 
                             b1.WithOwner()
                                 .HasForeignKey("LotId");
@@ -1130,8 +1052,6 @@ namespace Relora.Persistance.Migrations
                     b.Navigation("Price")
                         .IsRequired();
 
-                    b.Navigation("ProofDocuments");
-
                     b.Navigation("SecondaryColors");
                 });
 
@@ -1142,6 +1062,14 @@ namespace Relora.Persistance.Migrations
                         .HasForeignKey("DisputeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Relora.Support.Domain.SupportRequest", b =>
+                {
+                    b.HasOne("Relora.Identity.Domain.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.SetNull);
                 });
 
             modelBuilder.Entity("Relora.Auctions.Domain.Auction", b =>

@@ -34,6 +34,7 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
+  // Sends a confirmation code to the email, the account is created after confirm
   async function register(username: string, email: string, password: string, confirmPassword: string): Promise<void> {
     await api.post('/api/auth/register', {
       username,
@@ -41,10 +42,22 @@ export const useAuthStore = defineStore('auth', () => {
       password,
       confirmPassword,
     })
+  }
+
+  async function confirmRegistration(email: string, code: string): Promise<void> {
+    await api.post('/api/auth/register/confirm', { email, code })
 
     if (!await checkAuth()) {
       throw new Error('Could not confirm the session')
     }
+  }
+
+  async function forgotPassword(email: string): Promise<void> {
+    await api.post('/api/auth/forgot-password', { email })
+  }
+
+  async function resetPassword(token: string, password: string, confirmPassword: string): Promise<void> {
+    await api.post('/api/auth/reset-password', { token, password, confirmPassword })
   }
 
   async function logout(): Promise<void> {
@@ -91,6 +104,9 @@ export const useAuthStore = defineStore('auth', () => {
     clearAuth,
     login,
     register,
+    confirmRegistration,
+    forgotPassword,
+    resetPassword,
     logout,
     checkAuth,
   }
