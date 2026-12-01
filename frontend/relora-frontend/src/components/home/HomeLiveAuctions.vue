@@ -79,7 +79,7 @@ onBeforeUnmount(() => {
       <div class="lg:col-span-8">
         <h2
           id="live-auctions-title"
-          class="live-title overflow-hidden pb-[0.04em] text-[clamp(2.9rem,9vw,7.5rem)] font-semibold uppercase leading-[0.86] tracking-[-0.065em] text-foreground"
+          class="live-title overflow-hidden pb-[0.04em] text-[clamp(2.5rem,7vw,5.5rem)] font-semibold uppercase leading-[0.86] tracking-[-0.065em] text-foreground"
         >
           <span class="live-title-inner block">{{ $t('home.liveAuctions.title') }}</span>
         </h2>
@@ -109,11 +109,11 @@ onBeforeUnmount(() => {
     </div>
 
     <div v-else class="mt-10 grid gap-x-8 gap-y-10 lg:mt-14 lg:grid-cols-12">
-      <div class="lg:col-span-6">
+      <div :class="sideLots.length ? 'lg:col-span-5' : 'max-w-md lg:col-span-4'">
         <HomeLiveLotCard :lot="featured" :index="1" variant="featured" :now="now" />
       </div>
 
-      <div class="flex flex-col gap-8 lg:col-span-6 lg:justify-between lg:pt-24">
+      <div v-if="sideLots.length" class="flex flex-col gap-8 lg:col-span-7 lg:justify-between lg:pt-16">
         <HomeLiveLotCard
           v-for="(lot, i) in sideLots"
           :key="lot.lotId"

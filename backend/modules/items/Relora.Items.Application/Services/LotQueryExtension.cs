@@ -19,8 +19,15 @@ public static class LotQueryExtensions
 
         if (request.Departments.Length > 0)
         {
+            var departments = request.Departments.ToList();
+
+            if (departments.Contains(LotDepartment.Men) || departments.Contains(LotDepartment.Women))
+            {
+                departments.Add(LotDepartment.Unisex);
+            }
+
             query = query.Where(
-                lot => request.Departments.Contains(lot.Department));
+                lot => departments.Contains(lot.Department));
         }
 
         if (request.Categories.Length > 0)

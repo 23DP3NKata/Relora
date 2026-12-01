@@ -124,10 +124,11 @@ onBeforeUnmount(() => {
     <template v-else>
       <HomeHero :lot="heroLot" />
       <HomeLiveAuctions :lots="feedLots" />
-      <HomeNewLots :preference="userPreference" @change="changeUserPreference" />
     </template>
 
     <HomeCategories />
+
+    <HomeNewLots :preference="userPreference" @change="changeUserPreference" />
 
     <HomeBrands />
 

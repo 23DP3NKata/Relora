@@ -149,7 +149,7 @@ onBeforeUnmount(() => {
             :to="localePath(isAuthenticated ? '/sell' : '/login')"
             class="inline-flex rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:opacity-90"
           >
-            {{ $t('navigation.sellWithUs') }}
+            {{ $t(isAuthenticated ? 'navigation.sellNow' : 'navigation.sellWithUs') }}
           </RouterLink>
 
           <RouterLink

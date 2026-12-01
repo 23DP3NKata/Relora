@@ -36,7 +36,10 @@ const isClosingSoon = computed(() => !isEnded.value && seconds.value < 3600)
     :class="variant === 'featured' ? 'live-card-featured' : ''"
   >
     <article :class="variant === 'row' ? 'grid grid-cols-[40%_minmax(0,1fr)] items-end gap-4 sm:gap-5' : ''">
-      <div class="live-card-media relative aspect-[4/5] overflow-hidden rounded-[6px] bg-[#efefec] dark:bg-neutral-900">
+      <div
+        class="live-card-media relative overflow-hidden rounded-[6px] bg-[#efefec] dark:bg-neutral-900"
+        :class="variant === 'featured' ? 'aspect-square' : 'aspect-[4/5]'"
+      >
         <img
           v-if="lot.imageUrl"
           :src="lot.imageUrl"
