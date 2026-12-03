@@ -983,17 +983,16 @@
             "empty": "Hier gibt es noch keine neuen Lose.",
             "browseAll": "Alle Lose ansehen"
         },
+        "hero": {
+            "titleLine1": "Gute Kleidung",
+            "titleLine2": "verdient ein zweites Leben",
+            "button": "Herren entdecken"
+        },
         "liveHero": {
-            "explore": "Lose entdecken",
-            "viewAll": "Alle ansehen",
-            "titleLine1": "Seltene Stücke.",
-            "titleLine2": "Live bieten.",
-            "live": "Live",
             "ended": "Beendet",
             "lot": "Los",
             "currentBid": "Aktuelles Gebot",
-            "timeLeft": "Restzeit",
-            "bidNow": "Jetzt bieten"
+            "timeLeft": "Restzeit"
         },
         "liveAuctions": {
             "emptyTitle": "Weitere Auktionen sind unterwegs.",

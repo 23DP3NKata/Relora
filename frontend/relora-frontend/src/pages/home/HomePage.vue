@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { getCookie, setCookie } from '@/app/services/cookieService'
 import api from '@/api'
-import { getBidCount, getHomeLiveLots, getShowcaseLot } from '@/app/services/homeService'
+import { getBidCount, getHomeLiveLots } from '@/app/services/homeService'
 import { auctionRealtimeService } from '@/app/services/auctionRealtimeService'
 import type { HomeLiveLot } from '@/types/home'
 
@@ -23,11 +23,6 @@ const showPreferenceModal = ref(false)
 // real live lots
 const liveLots = ref<HomeLiveLot[]>([])
 const lotsLoaded = ref(false)
-const showcaseLot = getShowcaseLot()
-
-// for now hero always shows the showcase lot, all real lots go to the feed
-const heroLot = computed(() => showcaseLot)
-const feedLots = computed(() => liveLots.value)
 
 let stopBidPlaced: (() => void) | undefined
 let stopAuctionEnded: (() => void) | undefined
@@ -118,13 +113,9 @@ onBeforeUnmount(() => {
   />
 
   <div class="space-y-16">
-    <!-- keep hero space while loading -->
-    <div v-if="!lotsLoaded" class="h-[min(100svh,860px)]" aria-hidden="true" />
+    <HomeHero />
 
-    <template v-else>
-      <HomeHero :lot="heroLot" />
-      <HomeLiveAuctions :lots="feedLots" />
-    </template>
+    <HomeLiveAuctions v-if="lotsLoaded" :lots="liveLots" />
 
     <HomeCategories />
 

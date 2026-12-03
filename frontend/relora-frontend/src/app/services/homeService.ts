@@ -86,21 +86,3 @@ export async function getBidCount(auctionId: string): Promise<number | null> {
     return null
   }
 }
-
-// showcase lot for the hero while there are no real auctions (shown as "Preview")
-export function getShowcaseLot(): HomeLiveLot {
-  return {
-    lotId: 'showcase',
-    auctionId: null,
-    title: 'Ghost Jacket',
-    brand: 'Stone Island',
-    imageUrl: heroConfig.poster,
-    sizeName: 'M',
-    conditionName: 'Excellent',
-    currentPrice: 184,
-    currency: 'EUR',
-    endsAt: new Date(Date.now() + 42 * 60 * 1000).toISOString(),
-    bidCount: null,
-    isDemo: true,
-  }
-}
