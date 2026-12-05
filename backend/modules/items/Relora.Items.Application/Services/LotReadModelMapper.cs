@@ -267,7 +267,7 @@ public static class LotReadModelMapper
                 Id = media.Id,
                 Key = media.Key,
                 Type = media.Type,
-                Url = $"{publicBaseUrl}{media.Key}",
+                Url = $"{publicBaseUrl.TrimEnd('/')}/{media.Key.TrimStart('/')}",
                 SortOrder = media.SortOrder,
                 IsCover = media.IsCover
             });

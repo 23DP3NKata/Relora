@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { ProfileService } from '@/app/services/profileService'
 import type { UserProfileDto } from '@/types/userProfile'
 import { useLocalePath } from '@/composables/useLocalePath'
+import { buildMediaUrl } from '@/shared/mediaUrl'
 
 const route = useRoute()
 const localePath = useLocalePath()
@@ -42,11 +43,7 @@ function formatPrice(amount: number, currency: string): string {
 }
 
 function resolveImageUrl(path: string | null | undefined): string {
-  if (!path) {
-    return '/placeholder-image.jpg'
-  }
-
-  return `https://your-public-r2-url/${path}`
+  return buildMediaUrl({ key: path })
 }
 
 onMounted(loadProfile)

@@ -60,7 +60,7 @@ function handleMeasurementInput(key: string, unit: string, event: Event) {
       >
         <label class="block text-sm font-medium" :for="`measurement-${definition.key}`">
           {{ $t(definition.labelKey) }}
-          <span v-if="!definition.isRequired" class="text-foreground/45">
+          <span class="text-foreground/45">
             {{ $t("common.optional") }}
           </span>
         </label>
