@@ -61,7 +61,7 @@ const price = computed(() => formatPrice(props.lot.price, props.lot.currency ?? 
           <span class="shrink-0 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true">↗</span>
         </div>
 
-        <h3 class="mt-2 line-clamp-2 text-base font-medium leading-tight tracking-[-0.02em] text-foreground">
+        <h3 class="mt-2 line-clamp-2 min-h-[2.5em] text-base font-medium leading-tight tracking-[-0.02em] text-foreground">
           {{ lot.title }}
         </h3>
 
@@ -69,7 +69,7 @@ const price = computed(() => formatPrice(props.lot.price, props.lot.currency ?? 
           <p class="font-semibold tabular-nums tracking-[-0.02em] text-foreground">
             {{ price }}
           </p>
-          <p v-if="lot.sizeName" class="truncate text-[11px] uppercase text-foreground/50">
+          <p v-if="lot.sizeName" class="truncate text-sm text-foreground/70">
             {{ lot.sizeName }}
           </p>
         </div>

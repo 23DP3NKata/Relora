@@ -32,8 +32,3 @@ export function formatPrice(value: number, currency: string, locale: string): st
     return `${value} ${currency}`
   }
 }
-
-// lot number for signature: 1 to "001"
-export function formatLotNumber(index: number): string {
-  return (index + 1).toString().padStart(3, '0')
-}

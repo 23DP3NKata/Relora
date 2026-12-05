@@ -990,16 +990,15 @@
         },
         "liveHero": {
             "ended": "Beendet",
-            "lot": "Los",
             "currentBid": "Aktuelles Gebot",
-            "timeLeft": "Restzeit"
+            "endsIn": "Endet in {time}"
         },
         "liveAuctions": {
             "emptyTitle": "Weitere Auktionen sind unterwegs.",
             "emptyText": "Neue Stücke erscheinen hier, sobald ihre Auktion startet. Bis dahin kannst du im Katalog stöbern.",
             "title": "Live-Auktionen",
             "description": "Stücke, die als Nächstes enden. Jeder Preis und jeder Timer kommt direkt aus der Auktion.",
-            "viewAll": "Alle Auktionen ansehen",
+            "viewAll": "Alle ansehen",
             "closingSoon": "Endet bald"
         },
         "sellAnItem": "Artikel verkaufen",

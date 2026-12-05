@@ -990,16 +990,15 @@
         },
         "liveHero": {
             "ended": "Terminée",
-            "lot": "Lot",
             "currentBid": "Enchère actuelle",
-            "timeLeft": "Temps restant"
+            "endsIn": "Fin dans {time}"
         },
         "liveAuctions": {
             "emptyTitle": "D’autres enchères arrivent bientôt.",
             "emptyText": "Les nouvelles pièces apparaissent ici dès le début de leur enchère. En attendant, parcourez le catalogue.",
             "title": "Enchères live",
             "description": "Les pièces qui se terminent bientôt, en premier. Chaque prix et chaque minuteur viennent directement de l’enchère.",
-            "viewAll": "Voir toutes les enchères",
+            "viewAll": "Tout voir",
             "closingSoon": "Se termine bientôt"
         },
         "sellAnItem": "Vendre un article",
