@@ -1530,14 +1530,8 @@ onBeforeUnmount(() => {
             <h2 class="text-xl font-semibold">{{ $t('common.seller') }}</h2>
 
             <div class="mt-5 flex items-center gap-4">
-              <div class="avatar placeholder">
-                <div
-                  class="w-14 rounded-full bg-foreground text-background"
-                >
-                  <span class="text-lg">
-                    {{ lot.seller?.name?.[0]?.toUpperCase() ?? 'S' }}
-                  </span>
-                </div>
+              <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-foreground text-lg font-semibold text-background">
+                {{ lot.seller?.name?.[0]?.toUpperCase() ?? 'S' }}
               </div>
 
               <div>
