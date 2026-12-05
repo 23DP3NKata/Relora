@@ -62,7 +62,7 @@ public sealed class BidsController : ControllerBase
     /// <param name="request">Input data for the operation.</param>
     /// <param name="cancellationToken">Cancellation token for the operation.</param>
     /// <returns>A task that returns the operation result.</returns>
-    public async Task<IActionResult> PlaceBid([FromRoute] Guid auctionId, [FromBody] PlaceBidCommand request, CancellationToken cancellationToken)
+    public async Task<IActionResult> PlaceBid([FromRoute] Guid auctionId, [FromBody] PlaceBidRequest request, CancellationToken cancellationToken)
     {
         var bidderId = User.Claims.GetUserId();
 
@@ -71,3 +71,5 @@ public sealed class BidsController : ControllerBase
         return Ok();
     }
 }
+
+public sealed record PlaceBidRequest(decimal Amount, string Currency);
