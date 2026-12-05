@@ -273,6 +273,8 @@
         "bidActiveOnly": "Bidding is enabled only when auction is active.",
         "biddingUnavailable": "Bidding is currently unavailable.",
         "validBidRequired": "Please enter a valid bid amount.",
+        "bidTooLow": "Your bid must be higher than the current price ({price}).",
+        "bidTwoDecimals": "Use no more than 2 digits after the decimal point.",
         "bidSuccess": "Bid placed successfully.",
         "confirmBidTitle": "Confirm your bid",
         "confirmBid": "Confirm bid",

@@ -1068,6 +1068,23 @@ const loadLot = async () => {
   }
 }
 
+const getBidAmountError = (): string => {
+  const amount = bidAmount.value
+  if (amount === null || Number.isNaN(amount) || amount <= 0) {
+    return t('lot.validBidRequired')
+  }
+  if (Math.abs(Math.round(amount * 100) - amount * 100) > 0.000001) {
+    return t('lot.bidTwoDecimals')
+  }
+  const currentPrice = auction.value?.currentPrice ?? lot.value?.price ?? 0
+  if (amount <= currentPrice) {
+    return t('lot.bidTooLow', {
+      price: formatMoney(currentPrice, auction.value?.currency ?? lot.value?.currency),
+    })
+  }
+  return ''
+}
+
 // pirms likmes parāda logu ar brīdinājumu
 const openBidConfirm = () => {
   bidError.value = ''
@@ -1078,14 +1095,8 @@ const openBidConfirm = () => {
     return
   }
 
-  if (
-    bidAmount.value === null ||
-    Number.isNaN(bidAmount.value) ||
-    bidAmount.value <= 0
-  ) {
-    bidError.value = t('lot.validBidRequired')
-    return
-  }
+  bidError.value = getBidAmountError()
+  if (bidError.value) return
 
   isBidConfirmOpen.value = true
 }
@@ -1099,21 +1110,15 @@ const submitBid = async () => {
     return
   }
 
-  if (
-    bidAmount.value === null ||
-    Number.isNaN(bidAmount.value) ||
-    bidAmount.value <= 0
-  ) {
-    bidError.value = t('lot.validBidRequired')
-    return
-  }
+  bidError.value = getBidAmountError()
+  if (bidError.value) return
 
   try {
     isBidSubmitting.value = true
 
     await bidService.placeBid(auction.value.auctionId, {
-      amount: bidAmount.value,
-      currency: lot.value.currency,
+      amount: bidAmount.value!,
+      currency: auction.value.currency ?? lot.value.currency,
     })
 
     bidSuccess.value = t('lot.bidSuccess')

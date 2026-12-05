@@ -264,6 +264,8 @@
         "bidActiveOnly": "Les offres sont possibles uniquement quand l'enchere est active.",
         "biddingUnavailable": "Les offres sont actuellement indisponibles.",
         "validBidRequired": "Veuillez saisir un montant d'offre valide.",
+        "bidTooLow": "Votre offre doit être supérieure au prix actuel ({price}).",
+        "bidTwoDecimals": "Utilisez au maximum 2 chiffres après la virgule.",
         "bidSuccess": "Offre placee avec succes.",
         "confirmBidTitle": "Confirmer votre offre",
         "confirmBid": "Confirmer l'offre",

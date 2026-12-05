@@ -264,6 +264,8 @@
         "bidActiveOnly": "Bieten ist nur moeglich, wenn die Auktion aktiv ist.",
         "biddingUnavailable": "Bieten ist derzeit nicht verfuegbar.",
         "validBidRequired": "Bitte geben Sie einen gueltigen Gebotsbetrag ein.",
+        "bidTooLow": "Ihr Gebot muss höher als der aktuelle Preis ({price}) sein.",
+        "bidTwoDecimals": "Verwenden Sie höchstens 2 Nachkommastellen.",
         "bidSuccess": "Gebot erfolgreich abgegeben.",
         "confirmBidTitle": "Gebot bestaetigen",
         "confirmBid": "Gebot bestaetigen",
