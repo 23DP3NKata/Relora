@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Button from '@/components/ui/button/Button.vue'
 import Input from '@/components/ui/input/Input.vue'
+import PasswordInput from '@/components/inputs/PasswordInput.vue'
 import { LoaderCircle } from 'lucide-vue-next'
 import { onMounted, reactive, ref } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
@@ -190,7 +191,7 @@ onMounted(() => {
                   {{ $t('auth.password') }}
                 </label>
                 <div class="mt-2">
-                  <Input
+                  <PasswordInput
                     v-model="values.password"
                     @blur="touched.password = true; validate('password')"
                     @update:model-value="edit('password')"
@@ -198,13 +199,12 @@ onMounted(() => {
                     :aria-describedby="errors.password ? 'password-error' : 'password-hint'"
                     :class="errors.password ? 'border-red-600 bg-red-50 focus:border-red-600 focus-visible:ring-red-600' : ''"
                     id="password"
-                    type="password"
                     name="password"
                     :disabled="isSubmitting"
                     required
                     autocomplete="new-password"
                     :placeholder="$t('auth.createPasswordPlaceholder')"
-                    class="block h-12 w-full rounded-2xl border border-black/10 bg-neutral-100 px-4 text-black placeholder:text-black/35 focus:border-black focus:bg-white focus:outline-none"
+                    class="block h-12 w-full rounded-2xl border border-black/10 bg-neutral-100 px-4 pr-12 text-black placeholder:text-black/35 focus:border-black focus:bg-white focus:outline-none"
                   />
                   <p v-if="errors.password" id="password-error" class="mt-2 text-sm text-red-700" aria-live="polite">{{ errors.password }}</p>
                   <p v-else id="password-hint" class="mt-2 text-sm text-black/60">{{ $t('auth.passwordHint') }}</p>
@@ -216,7 +216,7 @@ onMounted(() => {
                   {{ $t('auth.confirmPassword') }}
                 </label>
                 <div class="mt-2">
-                  <Input
+                  <PasswordInput
                     v-model="values.confirmPassword"
                     @blur="touched.confirmPassword = true; validate('confirmPassword')"
                     @update:model-value="edit('confirmPassword')"
@@ -224,13 +224,12 @@ onMounted(() => {
                     :aria-describedby="errors.confirmPassword ? 'confirmPassword-error' : undefined"
                     :class="errors.confirmPassword ? 'border-red-600 bg-red-50 focus:border-red-600 focus-visible:ring-red-600' : ''"
                     id="confirmPassword"
-                    type="password"
                     name="confirmPassword"
                     :disabled="isSubmitting"
                     required
                     autocomplete="new-password"
                     :placeholder="$t('auth.repeatPasswordPlaceholder')"
-                    class="block h-12 w-full rounded-2xl border border-black/10 bg-neutral-100 px-4 text-black placeholder:text-black/35 focus:border-black focus:bg-white focus:outline-none"
+                    class="block h-12 w-full rounded-2xl border border-black/10 bg-neutral-100 px-4 pr-12 text-black placeholder:text-black/35 focus:border-black focus:bg-white focus:outline-none"
                   />
                   <p v-if="errors.confirmPassword" id="confirmPassword-error" class="mt-2 text-sm text-red-700" aria-live="polite">{{ errors.confirmPassword }}</p>
                 </div>

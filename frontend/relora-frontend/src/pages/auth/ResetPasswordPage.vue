@@ -5,7 +5,7 @@ import axios from 'axios'
 import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 import Button from '@/components/ui/button/Button.vue'
-import Input from '@/components/ui/input/Input.vue'
+import PasswordInput from '@/components/inputs/PasswordInput.vue'
 import { useLocalePath } from '@/composables/useLocalePath'
 import { useAuthStore } from '@/stores/authStore'
 
@@ -87,19 +87,19 @@ const handleSubmit = async (): Promise<void> => {
                 {{ $t('auth.newPassword') }}
               </label>
               <div class="mt-2">
-                <Input
+                <PasswordInput
                   v-model="values.password"
                   :class="errors.password ? 'border-red-600 bg-red-50 focus:border-red-600' : ''"
                   :disabled="isSubmitting"
                   id="password"
-                  type="password"
                   name="password"
                   required
                   autocomplete="new-password"
                   :placeholder="$t('auth.newPasswordPlaceholder')"
-                  class="block h-12 w-full rounded-2xl border border-black/10 bg-neutral-100 px-4 text-black placeholder:text-black/35 focus:border-black focus:bg-white focus:outline-none"
+                  class="block h-12 w-full rounded-2xl border border-black/10 bg-neutral-100 px-4 pr-12 text-black placeholder:text-black/35 focus:border-black focus:bg-white focus:outline-none"
                 />
                 <p v-if="errors.password" class="mt-2 text-sm text-red-700" aria-live="polite">{{ errors.password }}</p>
+                <p v-else class="mt-2 text-sm text-black/60">{{ $t('auth.passwordHint') }}</p>
               </div>
             </div>
 
@@ -108,17 +108,16 @@ const handleSubmit = async (): Promise<void> => {
                 {{ $t('auth.confirmPassword') }}
               </label>
               <div class="mt-2">
-                <Input
+                <PasswordInput
                   v-model="values.confirmPassword"
                   :class="errors.confirmPassword ? 'border-red-600 bg-red-50 focus:border-red-600' : ''"
                   :disabled="isSubmitting"
                   id="confirmPassword"
-                  type="password"
                   name="confirmPassword"
                   required
                   autocomplete="new-password"
                   :placeholder="$t('auth.repeatNewPasswordPlaceholder')"
-                  class="block h-12 w-full rounded-2xl border border-black/10 bg-neutral-100 px-4 text-black placeholder:text-black/35 focus:border-black focus:bg-white focus:outline-none"
+                  class="block h-12 w-full rounded-2xl border border-black/10 bg-neutral-100 px-4 pr-12 text-black placeholder:text-black/35 focus:border-black focus:bg-white focus:outline-none"
                 />
                 <p v-if="errors.confirmPassword" class="mt-2 text-sm text-red-700" aria-live="polite">{{ errors.confirmPassword }}</p>
               </div>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Button from '@/components/ui/button/Button.vue'
 import Input from '@/components/ui/input/Input.vue'
+import PasswordInput from '@/components/inputs/PasswordInput.vue'
 import { LoaderCircle } from 'lucide-vue-next'
 import { reactive, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
@@ -116,7 +117,7 @@ const handleLogin = async (): Promise<void> => {
                 </div>
 
                 <div class="mt-2">
-                  <Input
+                  <PasswordInput
                     v-model="values.password"
                     @blur="touched.password = true; validate('password')"
                     @update:model-value="edit('password')"
@@ -124,12 +125,11 @@ const handleLogin = async (): Promise<void> => {
                     :aria-describedby="errors.password ? 'password-error' : undefined"
                     :class="errors.password ? 'border-red-600 bg-red-50 focus:border-red-600 focus-visible:ring-red-600' : ''"
                     id="password"
-                    type="password"
                     name="password"
                     :disabled="isSubmitting"
                     required
                     autocomplete="current-password"
-                    class="block h-12 w-full rounded-2xl border border-black/10 bg-neutral-100 px-4 text-black placeholder:text-black/35 focus:border-black focus:bg-white focus:outline-none"
+                    class="block h-12 w-full rounded-2xl border border-black/10 bg-neutral-100 px-4 pr-12 text-black placeholder:text-black/35 focus:border-black focus:bg-white focus:outline-none"
                     :placeholder="$t('auth.passwordPlaceholder')"
                   />
                   <p v-if="errors.password" id="password-error" class="mt-2 text-sm text-red-700" aria-live="polite">{{ errors.password }}</p>
