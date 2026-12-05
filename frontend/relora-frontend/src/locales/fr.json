@@ -983,24 +983,22 @@
             "empty": "Pas encore de nouveaux lots ici.",
             "browseAll": "Voir tous les lots"
         },
+        "hero": {
+            "titleLine1": "Les bons vêtements",
+            "titleLine2": "méritent une seconde vie",
+            "button": "Voir homme"
+        },
         "liveHero": {
-            "explore": "Découvrir les lots",
-            "viewAll": "Tout voir",
-            "titleLine1": "Pièces rares.",
-            "titleLine2": "Enchères live.",
-            "live": "En direct",
             "ended": "Terminée",
-            "lot": "Lot",
             "currentBid": "Enchère actuelle",
-            "timeLeft": "Temps restant",
-            "bidNow": "Enchérir"
+            "endsIn": "Fin dans {time}"
         },
         "liveAuctions": {
             "emptyTitle": "D’autres enchères arrivent bientôt.",
             "emptyText": "Les nouvelles pièces apparaissent ici dès le début de leur enchère. En attendant, parcourez le catalogue.",
             "title": "Enchères live",
             "description": "Les pièces qui se terminent bientôt, en premier. Chaque prix et chaque minuteur viennent directement de l’enchère.",
-            "viewAll": "Voir toutes les enchères",
+            "viewAll": "Tout voir",
             "closingSoon": "Se termine bientôt"
         },
         "sellAnItem": "Vendre un article",

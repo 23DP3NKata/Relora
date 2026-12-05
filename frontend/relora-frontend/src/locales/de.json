@@ -983,24 +983,22 @@
             "empty": "Hier gibt es noch keine neuen Lose.",
             "browseAll": "Alle Lose ansehen"
         },
+        "hero": {
+            "titleLine1": "Gute Kleidung",
+            "titleLine2": "verdient ein zweites Leben",
+            "button": "Herren entdecken"
+        },
         "liveHero": {
-            "explore": "Lose entdecken",
-            "viewAll": "Alle ansehen",
-            "titleLine1": "Seltene Stücke.",
-            "titleLine2": "Live bieten.",
-            "live": "Live",
             "ended": "Beendet",
-            "lot": "Los",
             "currentBid": "Aktuelles Gebot",
-            "timeLeft": "Restzeit",
-            "bidNow": "Jetzt bieten"
+            "endsIn": "Endet in {time}"
         },
         "liveAuctions": {
             "emptyTitle": "Weitere Auktionen sind unterwegs.",
             "emptyText": "Neue Stücke erscheinen hier, sobald ihre Auktion startet. Bis dahin kannst du im Katalog stöbern.",
             "title": "Live-Auktionen",
             "description": "Stücke, die als Nächstes enden. Jeder Preis und jeder Timer kommt direkt aus der Auktion.",
-            "viewAll": "Alle Auktionen ansehen",
+            "viewAll": "Alle ansehen",
             "closingSoon": "Endet bald"
         },
         "sellAnItem": "Artikel verkaufen",

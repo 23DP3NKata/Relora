@@ -4,14 +4,12 @@ import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
 import { useLocalePath } from '@/composables/useLocalePath'
-import { formatLotNumber, formatPrice, formatTimeLeft, secondsLeft } from '@/app/helpers/homeHelpers'
+import { formatPrice, formatTimeLeft, secondsLeft } from '@/app/helpers/homeHelpers'
 import type { HomeLiveLot } from '@/types/home'
 
-// live auction card: featured, row or small
+// live auction card, same look as the new in card
 const props = defineProps<{
   lot: HomeLiveLot
-  index: number
-  variant: 'featured' | 'row' | 'small'
   now: number
 }>()
 
@@ -23,30 +21,37 @@ const link = computed(() => {
 })
 
 const price = computed(() => formatPrice(props.lot.currentPrice, props.lot.currency, locale.value))
-const timeLeft = computed(() => formatTimeLeft(props.lot.endsAt, props.now))
 const seconds = computed(() => secondsLeft(props.lot.endsAt, props.now))
 const isEnded = computed(() => !props.lot.isDemo && seconds.value === 0)
 const isClosingSoon = computed(() => !isEnded.value && seconds.value < 3600)
+
+// "2d 20h" when more than a day is left, otherwise "04:12:37"
+const timeLeft = computed(() => {
+  const days = Math.floor(seconds.value / 86400)
+
+  if (days > 0) {
+    const hours = Math.floor((seconds.value % 86400) / 3600)
+    return `${days}d ${hours}h`
+  }
+
+  return formatTimeLeft(props.lot.endsAt, props.now)
+})
 </script>
 
 <template>
   <RouterLink
     :to="link"
-    class="live-card group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--auction-accent)]"
-    :class="variant === 'featured' ? 'live-card-featured' : ''"
+    class="live-card group block min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--auction-accent)]"
   >
-    <article :class="variant === 'row' ? 'grid grid-cols-[40%_minmax(0,1fr)] items-end gap-4 sm:gap-5' : ''">
-      <div
-        class="live-card-media relative overflow-hidden rounded-[6px] bg-[#efefec] dark:bg-neutral-900"
-        :class="variant === 'featured' ? 'aspect-square' : 'aspect-[4/5]'"
-      >
+    <article>
+      <div class="live-card-media relative aspect-[4/5] overflow-hidden rounded-[6px] bg-[#efefec] dark:bg-neutral-900">
         <img
           v-if="lot.imageUrl"
           :src="lot.imageUrl"
           :alt="`${lot.brand} ${lot.title}`"
           loading="lazy"
           decoding="async"
-          class="live-card-image h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+          class="live-card-image h-full w-full object-cover transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
         />
 
         <span
@@ -58,43 +63,27 @@ const isClosingSoon = computed(() => !isEnded.value && seconds.value < 3600)
         </span>
       </div>
 
-      <div :class="variant === 'row' ? 'pb-1' : 'pt-4'">
+      <div class="pt-4">
         <div class="flex items-center justify-between gap-3 text-[10px] uppercase tracking-[0.14em] text-foreground/55">
-          <span class="truncate">{{ $t('home.liveHero.lot') }} {{ formatLotNumber(index) }} — {{ lot.brand }}</span>
+          <span class="truncate">{{ lot.brand }}</span>
           <span class="shrink-0 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true">↗</span>
         </div>
 
-        <h3
-          class="mt-2 font-medium leading-[1.05] tracking-[-0.03em] text-foreground"
-          :class="variant === 'featured' ? 'text-2xl sm:text-3xl lg:text-[2.6rem]' : 'line-clamp-2 text-lg'"
-        >
+        <!-- always 2 lines high so all cards are even -->
+        <h3 class="mt-2 line-clamp-2 min-h-[2.5em] text-base font-medium leading-tight tracking-[-0.02em] text-foreground">
           {{ lot.title }}
         </h3>
 
-        <div class="mt-4 flex items-end justify-between gap-4 border-t border-foreground/10 pt-3">
-          <div>
-            <p class="text-[10px] uppercase tracking-[0.14em] text-foreground/45">
-              {{ $t('home.liveHero.currentBid') }}
-            </p>
-            <p
-              class="mt-1 font-semibold tracking-[-0.03em] tabular-nums text-foreground"
-              :class="variant === 'featured' ? 'text-2xl lg:text-3xl' : 'text-lg'"
-            >
-              {{ price }}
-            </p>
-          </div>
-
-          <div class="text-right">
-            <p class="text-[10px] uppercase tracking-[0.14em] text-foreground/45">
-              {{ $t('home.liveHero.timeLeft') }}
-            </p>
-            <p
-              class="mt-1 text-sm tabular-nums"
-              :class="isClosingSoon ? 'text-[var(--auction-accent)]' : 'text-foreground'"
-            >
-              {{ isEnded ? $t('home.liveHero.ended') : timeLeft }}
-            </p>
-          </div>
+        <div class="mt-3 flex items-end justify-between gap-3 border-t border-foreground/10 pt-3">
+          <p class="font-semibold tabular-nums tracking-[-0.02em] text-foreground">
+            {{ price }}
+          </p>
+          <p
+            class="truncate text-sm tabular-nums"
+            :class="isClosingSoon ? 'text-[var(--auction-accent)]' : 'text-foreground/70'"
+          >
+            {{ isEnded ? $t('home.liveHero.ended') : $t('home.liveHero.endsIn', { time: timeLeft }) }}
+          </p>
         </div>
       </div>
     </article>

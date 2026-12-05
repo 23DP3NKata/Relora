@@ -8,7 +8,7 @@ import Container from '@/components/ui/Container.vue'
   <div class="min-h-screen flex flex-col selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
     <Header />
 
-    <main class="flex-1 py-6">
+    <main class="flex-1 overflow-x-clip py-6">
       <Container>
         <RouterView />
       </Container>

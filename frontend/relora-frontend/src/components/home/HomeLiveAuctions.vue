@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { RouterLink } from 'vue-router'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 import HomeLiveLotCard from '@/components/home/HomeLiveLotCard.vue'
-import MagneticButton from '@/components/home/MagneticButton.vue'
 import { useLocalePath } from '@/composables/useLocalePath'
 import { useNow } from '@/composables/useNow'
 import type { HomeLiveLot } from '@/types/home'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// live auctions section: 1 big card, 2 row cards, 3 small cards
+// live auctions section: same grid as new in
 const props = defineProps<{
   lots: HomeLiveLot[]
 }>()
@@ -20,13 +20,7 @@ const localePath = useLocalePath()
 const now = useNow()
 const section = ref<HTMLElement | null>(null)
 
-// first lot is in hero, so numbers start from 2
-const featured = computed(() => props.lots[0])
-const sideLots = computed(() => props.lots.slice(1, 3))
-const bottomLots = computed(() => props.lots.slice(3, 6))
-
-// small vertical offsets for small cards
-const bottomOffsets = ['lg:mt-0', 'lg:mt-20', 'lg:mt-10']
+const shownLots = computed(() => props.lots.slice(0, 8))
 
 let mm: gsap.MatchMedia | undefined
 
@@ -89,15 +83,18 @@ onBeforeUnmount(() => {
         <p class="max-w-sm text-sm leading-6 text-foreground/65">
           {{ $t('home.liveAuctions.description') }}
         </p>
-        <MagneticButton :to="localePath('/catalog')" variant="light">
-          {{ $t('home.liveAuctions.viewAll') }}
-        </MagneticButton>
+        <RouterLink
+          :to="localePath('/catalog')"
+          class="text-[11px] uppercase tracking-[0.14em] text-foreground/60 underline-offset-[6px] transition hover:text-foreground hover:underline"
+        >
+          {{ $t('home.liveAuctions.viewAll') }} →
+        </RouterLink>
       </div>
     </header>
 
     <!-- no live auctions yet -->
     <div
-      v-if="!featured"
+      v-if="!shownLots.length"
       class="mt-10 grid gap-6 border-y border-foreground/10 py-12 lg:mt-14 lg:grid-cols-12 lg:gap-10 lg:py-16"
     >
       <p class="text-[clamp(1.6rem,3vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.03em] text-foreground lg:col-span-7">
@@ -108,35 +105,17 @@ onBeforeUnmount(() => {
       </p>
     </div>
 
-    <div v-else class="mt-10 grid gap-x-8 gap-y-10 lg:mt-14 lg:grid-cols-12">
-      <div :class="sideLots.length ? 'lg:col-span-5' : 'max-w-md lg:col-span-4'">
-        <HomeLiveLotCard :lot="featured" :index="1" variant="featured" :now="now" />
-      </div>
-
-      <div v-if="sideLots.length" class="flex flex-col gap-8 lg:col-span-7 lg:justify-between lg:pt-16">
-        <HomeLiveLotCard
-          v-for="(lot, i) in sideLots"
-          :key="lot.lotId"
-          :lot="lot"
-          :index="i + 2"
-          variant="row"
-          :now="now"
-        />
-      </div>
-    </div>
-
     <!-- horizontal scroll on mobile -->
     <div
-      v-if="featured && bottomLots.length"
-      class="-mx-4 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 lg:mx-0 lg:mt-20 lg:grid lg:grid-cols-12 lg:gap-8 lg:overflow-visible lg:px-0"
+      v-else
+      class="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 lg:mx-0 lg:mt-14 lg:grid lg:grid-cols-4 lg:gap-x-8 lg:gap-y-12 lg:overflow-visible lg:px-0"
     >
       <div
-        v-for="(lot, i) in bottomLots"
+        v-for="lot in shownLots"
         :key="lot.lotId"
-        class="w-[68%] shrink-0 snap-start sm:w-[42%] lg:col-span-4 lg:w-auto"
-        :class="bottomOffsets[i]"
+        class="w-[68%] shrink-0 snap-start sm:w-[42%] lg:w-auto"
       >
-        <HomeLiveLotCard :lot="lot" :index="i + 4" variant="small" :now="now" />
+        <HomeLiveLotCard :lot="lot" :now="now" />
       </div>
     </div>
   </section>

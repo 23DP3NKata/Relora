@@ -1058,6 +1058,7 @@ onBeforeUnmount(() => {
             :size-options="SIZE_OPTIONS"
             :colors="lookups?.colors ?? []"
             :materials="lookups?.materials ?? []"
+            :errors="{}"
           />
 
           <SellMeasurementsStep
@@ -1082,6 +1083,7 @@ onBeforeUnmount(() => {
             v-else-if="currentStep === 'pricing'"
             :form="form"
             :currency-options="['EUR']"
+            :errors="{}"
           />
 
           <SellReviewStep

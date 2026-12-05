@@ -7,8 +7,8 @@ import type { AuctionListItem } from '@/types/auction'
 import type { HomeLiveLot } from '@/types/home'
 import type { LotPreview } from '@/types/lot'
 
-// 1 lot for hero + up to 6 for live auctions
-const LIVE_LOTS_LIMIT = 7
+// up to 8 lots for live auctions
+const LIVE_LOTS_LIMIT = 8
 
 // prices and timers come from the server, frontend only shows them
 export async function getHomeLiveLots(): Promise<HomeLiveLot[]> {
@@ -21,7 +21,7 @@ export async function getHomeLiveLots(): Promise<HomeLiveLot[]> {
 
     const withLot = auctions.filter((auction) => auction.lotId)
 
-    // pinned hero lot goes first
+    // pinned lot goes first
     if (heroConfig.pinnedLotId) {
       const pinned = withLot.find((auction) => auction.lotId === heroConfig.pinnedLotId)
 
@@ -84,23 +84,5 @@ export async function getBidCount(auctionId: string): Promise<number | null> {
     return bids.length
   } catch {
     return null
-  }
-}
-
-// showcase lot for the hero while there are no real auctions (shown as "Preview")
-export function getShowcaseLot(): HomeLiveLot {
-  return {
-    lotId: 'showcase',
-    auctionId: null,
-    title: 'Ghost Jacket',
-    brand: 'Stone Island',
-    imageUrl: heroConfig.poster,
-    sizeName: 'M',
-    conditionName: 'Excellent',
-    currentPrice: 184,
-    currency: 'EUR',
-    endsAt: new Date(Date.now() + 42 * 60 * 1000).toISOString(),
-    bidCount: null,
-    isDemo: true,
   }
 }

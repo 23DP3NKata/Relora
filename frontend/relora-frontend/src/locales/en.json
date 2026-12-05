@@ -1217,24 +1217,22 @@
             "empty": "No new lots here yet.",
             "browseAll": "Browse all lots"
         },
+        "hero": {
+            "titleLine1": "Good clothes",
+            "titleLine2": "deserve a second life",
+            "button": "Shop men"
+        },
         "liveHero": {
-            "explore": "Explore lots",
-            "viewAll": "View all",
-            "titleLine1": "Rare pieces.",
-            "titleLine2": "Live bids.",
-            "live": "Live",
             "ended": "Ended",
-            "lot": "Lot",
             "currentBid": "Current bid",
-            "timeLeft": "Time left",
-            "bidNow": "Bid now"
+            "endsIn": "Ends in {time}"
         },
         "liveAuctions": {
             "emptyTitle": "More auctions are on the way.",
             "emptyText": "New pieces appear here as soon as their auctions start. Meanwhile, browse the catalog.",
             "title": "Live auctions",
             "description": "Pieces closing next, soonest first. Every price and timer comes straight from the auction.",
-            "viewAll": "View all auctions",
+            "viewAll": "View all",
             "closingSoon": "Closing soon"
         },
         "sellAnItem": "Sell an item",
