@@ -6,9 +6,6 @@ using System.Threading.Tasks;
 
 namespace Relora.Items.Domain.Enums;
 
-/// <summary>
-/// Represents the lot category enum.
-/// </summary>
 public enum LotCategory
 {
     Tops = 0,

@@ -3,9 +3,6 @@ using MediatR;
 
 namespace Relora.Bids.Application.Commands;
 
-/// <summary>
-/// Represents the place bid command record.
-/// </summary>
 public sealed record PlaceBidCommand(
     Guid AuctionId,
 

@@ -7,9 +7,6 @@ using Relora.Shared.Infrastructure.Media;
 
 namespace Relora.Items.Application.Handlers.Commands;
 
-/// <summary>
-/// Represents the delete lot command handler class.
-/// </summary>
 public sealed class DeleteLotCommandHandler(
     ILotRepository lotRepository,
     IMediaUploader mediaUploader

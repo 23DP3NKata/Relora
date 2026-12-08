@@ -11,9 +11,6 @@ using MediatR;
 
 namespace Relora.Bids.Application.Handlers.Commands;
 
-/// <summary>
-/// Represents the place bid command handler class.
-/// </summary>
 public sealed class PlaceBidCommandHandler
     : IRequestHandler<PlaceBidCommand>
 {

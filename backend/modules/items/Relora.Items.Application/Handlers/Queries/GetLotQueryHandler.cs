@@ -18,9 +18,6 @@ using MediatR;
 using Microsoft.Extensions.Options;
 
 namespace Relora.Items.Application.Handlers.Queries;
-/// <summary>
-/// Represents the get lot query handler class.
-/// </summary>
 public sealed class GetLotQueryHandler(
     ILotRepository lotRepository,
     ILotCatalogRepository catalogRepository,
@@ -39,12 +36,6 @@ public sealed class GetLotQueryHandler(
     private readonly IUserRepository _userRepository = userRepository;
     private readonly string _publicBaseUrl = mediaOptions.Value.PublicBaseUrl;
 
-    /// <summary>
-    /// Handles the operation.
-    /// </summary>
-    /// <param name="request">Input data for the operation.</param>
-    /// <param name="cancellationToken">Cancellation token for the operation.</param>
-    /// <returns>A task that returns the operation result.</returns>
     public async Task<LotDto> Handle(GetLotQuery request, CancellationToken cancellationToken)
     {
         var lot = await _lotRepository.GetLotById(request.lotId, cancellationToken);

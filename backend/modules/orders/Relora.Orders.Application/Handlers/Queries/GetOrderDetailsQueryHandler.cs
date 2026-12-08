@@ -7,18 +7,11 @@ using System.Linq;
 using MediatR;
 
 namespace Relora.Orders.Application.Handlers.Queries;
-/// <summary>
-/// Represents the get order details query handler class.
-/// </summary>
 public sealed class GetOrderDetailsQueryHandler : IRequestHandler<GetOrderDetailsQuery, OrderDetailsDto>
 {
     private readonly IOrderRepository _orderRepository;
     private readonly IOrderDisputeRepository _disputeRepository;
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="GetOrderDetailsQueryHandler"/> class.
-    /// </summary>
-    /// <param name="orderRepository">Order repository.</param>
     public GetOrderDetailsQueryHandler(
         IOrderRepository orderRepository,
         IOrderDisputeRepository disputeRepository)
@@ -26,12 +19,6 @@ public sealed class GetOrderDetailsQueryHandler : IRequestHandler<GetOrderDetail
         _orderRepository = orderRepository;
         _disputeRepository = disputeRepository;
     }
-    /// <summary>
-    /// Handles the operation.
-    /// </summary>
-    /// <param name="request">Input data for the operation.</param>
-    /// <param name="cancellationToken">Cancellation token for the operation.</param>
-    /// <returns>A task that returns the operation result.</returns>
     public async Task<OrderDetailsDto> Handle(GetOrderDetailsQuery request, CancellationToken cancellationToken)
     {
         var order = await _orderRepository.GetOrderByIdAsync(request.orderId, cancellationToken);

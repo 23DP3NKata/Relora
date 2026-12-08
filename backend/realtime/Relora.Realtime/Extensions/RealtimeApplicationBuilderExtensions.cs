@@ -4,9 +4,6 @@ using Relora.Realtime.Hubs;
 
 namespace Relora.Realtime.Extensions;
 
-/// <summary>
-/// Represents the realtime endpoint extensions class.
-/// </summary>
 public static class RealtimeEndpointExtensions
 {
     public static IEndpointRouteBuilder MapReloraRealtime(

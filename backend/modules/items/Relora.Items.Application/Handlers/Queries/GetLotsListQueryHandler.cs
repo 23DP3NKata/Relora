@@ -21,9 +21,6 @@ using Microsoft.Extensions.Options;
 
 namespace Relora.Items.Application.Handlers.Queries;
 
-/// <summary>
-/// Represents the get lots list query handler class.
-/// </summary>
 public class GetLotsListQueryHandler : IRequestHandler<GetLotsListQuery, PagedResult<LotPreviewDto>>
 {
     private readonly ILotRepository _lotRepository;
@@ -32,10 +29,6 @@ public class GetLotsListQueryHandler : IRequestHandler<GetLotsListQuery, PagedRe
     private readonly string _publicBaseUrl;
 
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="GetLotsListQueryHandler"/> class.
-    /// </summary>
-    /// <param name="lotRepository">Lot repository.</param>
     public GetLotsListQueryHandler(
         ILotRepository lotRepository,
         ILotCatalogRepository catalogRepository,
@@ -48,12 +41,6 @@ public class GetLotsListQueryHandler : IRequestHandler<GetLotsListQuery, PagedRe
         _publicBaseUrl = mediaOptions.Value.PublicBaseUrl;
     }
 
-    /// <summary>
-    /// Handles the operation.
-    /// </summary>
-    /// <param name="request">Input data for the operation.</param>
-    /// <param name="cancellationToken">Cancellation token for the operation.</param>
-    /// <returns>A task that returns the operation result.</returns>
     public async Task<PagedResult<LotPreviewDto>> Handle(
     GetLotsListQuery request,
     CancellationToken cancellationToken)

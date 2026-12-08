@@ -11,9 +11,6 @@ using MediatR;
 
 namespace Relora.Auctions.Application.Handlers.Commands;
 
-/// <summary>
-/// Represents the start auction command handler class.
-/// </summary>
 public sealed class StartAuctionCommandHandler : IRequestHandler<StartAuctionCommand>
 {
     private readonly IAuctionRepository _auctionRepository;
@@ -22,12 +19,6 @@ public sealed class StartAuctionCommandHandler : IRequestHandler<StartAuctionCom
     private readonly IClock _clock;
     private readonly ITransactionRunner _transactionRunner;
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="StartAuctionCommandHandler"/> class.
-    /// </summary>
-    /// <param name="auctionRepository">Auction repository.</param>
-    /// <param name="clock">Clock.</param>
-    /// <param name="domainEventDispatcher">Domain event dispatcher.</param>
     public StartAuctionCommandHandler(
         IAuctionRepository auctionRepository,
         IClock clock, IDomainEventDispatcher domainEventDispatcher,
@@ -40,12 +31,6 @@ public sealed class StartAuctionCommandHandler : IRequestHandler<StartAuctionCom
         _lotRepository = lotRepository;
         _transactionRunner = transactionRunner;
     }
-    /// <summary>
-    /// Handles the operation.
-    /// </summary>
-    /// <param name="request">Input data for the operation.</param>
-    /// <param name="cancellationToken">Cancellation token for the operation.</param>
-    /// <returns>A task that represents the asynchronous operation.</returns>
     public async Task Handle(StartAuctionCommand request, CancellationToken cancellationToken)
     {
         var auction = await _auctionRepository.GetAuctionById(request.AuctionId, cancellationToken);
@@ -102,11 +87,6 @@ public sealed class StartAuctionCommandHandler : IRequestHandler<StartAuctionCom
         auction.ClearDomainEvents();
     }
 
-    /// <summary>
-    /// Performs the map duration operation.
-    /// </summary>
-    /// <param name="option">Option.</param>
-    /// <returns>The operation result.</returns>
     private TimeSpan MapDuration(AuctionDurationOption option)
     {
         return option switch

@@ -17,9 +17,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 
 namespace Relora.Identity.Application.Handlers;
-/// <summary>
-/// Represents the register command handler class.
-/// </summary>
 public sealed class RegisterCommandHandler(
     IPasswordHasher passwordHasher,
     IUserRepository userRepository,
@@ -33,12 +30,6 @@ public sealed class RegisterCommandHandler(
     private readonly IEmailSender _emailSender = emailSender;
     private readonly IConfiguration _configuration = configuration;
 
-    /// <summary>
-    /// Handles the operation.
-    /// </summary>
-    /// <param name="request">Input data for the operation.</param>
-    /// <param name="cancellationToken">Cancellation token for the operation.</param>
-    /// <returns>A task that returns the operation result.</returns>
     public async Task Handle(RegisterCommand request, CancellationToken cancellationToken)
     {
         if (string.IsNullOrEmpty(request.email))

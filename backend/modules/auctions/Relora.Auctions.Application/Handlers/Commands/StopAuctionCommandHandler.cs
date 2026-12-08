@@ -10,9 +10,6 @@ using Relora.Items.Application.Interfaces;
 using Relora.Items.Domain;
 
 namespace Relora.Auctions.Application.Handlers.Commands;
-/// <summary>
-/// Represents the stop auction command handler class.
-/// </summary>
 public sealed class StopAuctionCommandHandler : IRequestHandler<StopAuctionCommand>
 {
     private readonly IAuctionRepository _auctionRepository;
@@ -35,12 +32,6 @@ public sealed class StopAuctionCommandHandler : IRequestHandler<StopAuctionComma
         _transactionRunner = transactionRunner;
     }
 
-    /// <summary>
-    /// Handles the operation.
-    /// </summary>
-    /// <param name="request">Input data for the operation.</param>
-    /// <param name="cancellationToken">Cancellation token for the operation.</param>
-    /// <returns>A task that represents the asynchronous operation.</returns>
     public async Task Handle(StopAuctionCommand request, CancellationToken cancellationToken)
     {
         var auction = await _auctionRepository.GetAuctionById(request.AuctionId, cancellationToken);

@@ -9,9 +9,6 @@ using Microsoft.IdentityModel.Tokens.Experimental;
 
 namespace Relora.Identity.Application.Handlers;
 
-/// <summary>
-/// Represents the login command handler class.
-/// </summary>
 public class LoginCommandHandler(
     ITokenProvider tokenProvider,
     IUserRepository userRepository,
@@ -23,12 +20,6 @@ public class LoginCommandHandler(
     private readonly IPasswordHasher _passwordHasher = passwordHasher;
     private readonly IRefreshTokenRepository _refreshTokenRepository = refreshTokenRepository;
 
-    /// <summary>
-    /// Handles the operation.
-    /// </summary>
-    /// <param name="request">Input data for the operation.</param>
-    /// <param name="cancellationToken">Cancellation token for the operation.</param>
-    /// <returns>A task that returns the operation result.</returns>
     public async Task<AuthResult> Handle(LoginCommand request, CancellationToken cancellationToken)
     {
         var user = await _userRepository.GetUserByEmailAsync(request.email);

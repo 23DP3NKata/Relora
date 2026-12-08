@@ -6,9 +6,6 @@ using MediatR;
 
 namespace Relora.Identity.Application.Commands;
 
-/// <summary>
-/// Represents the login command record.
-/// </summary>
 public record LoginCommand(
     [param: Required]
     [param: EmailAddress]

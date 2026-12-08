@@ -9,9 +9,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Relora.Auctions.Application.Handlers.Queries;
 
-/// <summary>
-/// Represents the get auction details query handler class.
-/// </summary>
 public sealed class GetAuctionDetailsQueryHandler
     : IRequestHandler<GetAuctionDetailsQuery, AuctionDetailsDto>
 {
@@ -30,10 +27,6 @@ public sealed class GetAuctionDetailsQueryHandler
 
     private readonly ReloraDbContext _context;
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="GetAuctionDetailsQueryHandler"/> class.
-    /// </summary>
-    /// <param name="context">Context.</param>
     public GetAuctionDetailsQueryHandler(ReloraDbContext context)
     {
         _context = context;

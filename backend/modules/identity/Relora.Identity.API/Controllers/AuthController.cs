@@ -14,9 +14,6 @@ namespace Relora.Identity.API.Controllers;
 
 [ApiController]
 [Route("api/auth")]
-/// <summary>
-/// Represents the auth controller class.
-/// </summary>
 public sealed class AuthController(IMediator mediator, ICookieFactory cookieFactory) : ControllerBase
 {
     private readonly IMediator _mediator = mediator;
@@ -25,12 +22,6 @@ public sealed class AuthController(IMediator mediator, ICookieFactory cookieFact
     [HttpPost("register")]
     [AllowAnonymous]
     [EnableRateLimiting("AuthRegisterPolicy")]
-    /// <summary>
-    /// Performs the register operation.
-    /// </summary>
-    /// <param name="command">Input data for the operation.</param>
-    /// <param name="cancellationToken">Cancellation token for the operation.</param>
-    /// <returns>A task that returns the operation result.</returns>
     public async Task<ActionResult> Register([FromBody] RegisterCommand command, CancellationToken cancellationToken)
     {
         await _mediator.Send(command, cancellationToken);
@@ -74,12 +65,6 @@ public sealed class AuthController(IMediator mediator, ICookieFactory cookieFact
     [HttpPost("login")]
     [AllowAnonymous]
     [EnableRateLimiting("AuthLoginPolicy")]
-    /// <summary>
-    /// Performs the login operation.
-    /// </summary>
-    /// <param name="command">Input data for the operation.</param>
-    /// <param name="cancellationToken">Cancellation token for the operation.</param>
-    /// <returns>A task that returns the operation result.</returns>
     public async Task<ActionResult> Login([FromBody] LoginCommand command, CancellationToken cancellationToken)
     {
         AuthResult result;

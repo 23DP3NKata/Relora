@@ -6,9 +6,6 @@ using MediatR;
 
 namespace Relora.Items.Application.Commands;
 
-/// <summary>
-/// Represents the edit lot command record.
-/// </summary>
 public sealed record EditLotCommand(
     Guid id,
     Guid sellerId,

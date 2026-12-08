@@ -3,9 +3,6 @@ using Relora.Identity.Domain;
 
 namespace Relora.Identity.Application.Interfaces;
 
-/// <summary>
-/// Represents the user repository interface.
-/// </summary>
 public interface IUserRepository
 {
     Task<User?> GetUserByEmailAsync(string email);

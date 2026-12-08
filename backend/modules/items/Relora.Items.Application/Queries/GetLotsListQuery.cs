@@ -8,9 +8,6 @@ using MediatR;
 
 namespace Relora.Items.Application.Queries;
 
-/// <summary>
-/// Represents a request for a filtered and sorted list of lots.
-/// </summary>
 public sealed record GetLotsListQuery
     : IRequest<PagedResult<LotPreviewDto>>
 {

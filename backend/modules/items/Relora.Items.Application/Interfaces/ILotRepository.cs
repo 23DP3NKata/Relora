@@ -2,9 +2,6 @@ using Relora.Items.Domain;
 
 namespace Relora.Items.Application.Interfaces;
 
-/// <summary>
-/// Represents the i lot repository interface.
-/// </summary>
 public interface ILotRepository
 {
     Task<Lot?> GetLotById(Guid? id, CancellationToken cancellationToken);

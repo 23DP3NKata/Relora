@@ -7,9 +7,6 @@ using System.Threading.Tasks;
 using Relora.Shared.Infrastructure.Media;
 
 namespace Relora.Shared.Infrastructure.Media;
-/// <summary>
-/// Represents the i media uploader interface.
-/// </summary>
 public interface IMediaUploader
 {
     Task<string> UploadAsync(Guid ownerId, Stream stream, string fileName, string contentType);

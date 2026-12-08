@@ -5,9 +5,6 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Relora.Shared.Domain.Enums;
-/// <summary>
-/// Represents the auction duration option enum.
-/// </summary>
 public enum AuctionDurationOption
 {
     Flash1Hour,

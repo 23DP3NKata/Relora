@@ -4,9 +4,6 @@ using Relora.Auctions.Domain.Events;
 using MediatR;
 
 namespace Relora.Auctions.Application.Handlers;
-/// <summary>
-/// Represents the auction real time handler class.
-/// </summary>
 public sealed class AuctionRealTimeHandler(IAuctionRealtimeNotifier auctionRealtimeNotifier)
     : INotificationHandler<AuctionStartedDomainEvent>,
       INotificationHandler<AuctionEndedDomainEvent>,
@@ -14,12 +11,6 @@ public sealed class AuctionRealTimeHandler(IAuctionRealtimeNotifier auctionRealt
 {
     private readonly IAuctionRealtimeNotifier _auctionRealtimeNotifier = auctionRealtimeNotifier;
 
-    /// <summary>
-    /// Handles the operation.
-    /// </summary>
-    /// <param name="domainEvent">Domain event.</param>
-    /// <param name="cancellationToken">Cancellation token for the operation.</param>
-    /// <returns>A task that represents the asynchronous operation.</returns>
     public async Task Handle(AuctionEndedDomainEvent domainEvent, CancellationToken cancellationToken)
     {
         await _auctionRealtimeNotifier.AuctionEnded(
@@ -28,23 +19,11 @@ public sealed class AuctionRealTimeHandler(IAuctionRealtimeNotifier auctionRealt
             domainEvent.WinningBidId);
     }
 
-    /// <summary>
-    /// Handles the operation.
-    /// </summary>
-    /// <param name="domainEvent">Domain event.</param>
-    /// <param name="cancellationToken">Cancellation token for the operation.</param>
-    /// <returns>A task that represents the asynchronous operation.</returns>
     public async Task Handle(AuctionStartedDomainEvent domainEvent, CancellationToken cancellationToken)
     {
         await _auctionRealtimeNotifier.AuctionStarted(domainEvent.AuctionId, domainEvent.LotId);
     }
 
-    /// <summary>
-    /// Handles the operation.
-    /// </summary>
-    /// <param name="domainEvent">Domain event.</param>
-    /// <param name="cancellationToken">Cancellation token for the operation.</param>
-    /// <returns>A task that represents the asynchronous operation.</returns>
     public async Task Handle(BidPlacedDomainEvent domainEvent, CancellationToken cancellationToken)
     {
         await _auctionRealtimeNotifier.BidPlaced(

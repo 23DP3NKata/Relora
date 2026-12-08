@@ -4,40 +4,19 @@ using Relora.Orders.Domain.Events;
 
 namespace Relora.Orders.Domain;
 
-/// <summary>
-/// Represents the order class.
-/// </summary>
 public class Order : AggregateRoot<Guid>
 {
     public static readonly TimeSpan PaymentWindow = TimeSpan.FromDays(3);
 
-    /// <summary>
-    /// Gets or sets the auction id used by this type.
-    /// </summary>
     public Guid AuctionId { get; private set; }
-    /// <summary>
-    /// Gets or sets the seller id used by this type.
-    /// </summary>
     public Guid SellerId { get; private set; }
-    /// <summary>
-    /// Gets or sets the buyer id used by this type.
-    /// </summary>
     public Guid BuyerId { get; private set; }
 
-    /// <summary>
-    /// Gets or sets the status used by this type.
-    /// </summary>
     public OrderStatus Status { get; private set; }
 
-    /// <summary>
-    /// Gets or sets the price used by this type.
-    /// </summary>
     public decimal Price { get; private set; }
     public decimal ShippingPrice { get; private set; }
     public decimal TotalPrice => Price + ShippingPrice;
-    /// <summary>
-    /// Gets or sets the currency used by this type.
-    /// </summary>
     public string Currency { get; private set; }
     public string ShippingCurrency { get; private set; }
     public int ShippingHandlingDays { get; private set; }
@@ -59,14 +38,8 @@ public class Order : AggregateRoot<Guid>
     public string ShippingOriginCountry { get; private set; }
     public bool HasShippingAddress => !string.IsNullOrWhiteSpace(ShippingAddressLine1);
 
-    /// <summary>
-    /// Gets or sets the payment deadline utc used by this type.
-    /// </summary>
     public DateTime PaymentDeadlineUtc { get; private set; }
 
-    /// <summary>
-    /// Gets or sets the paid at utc used by this type.
-    /// </summary>
     public DateTime? PaidAtUtc { get; private set; }
 
     private Order(Guid id) : base(id) { }
@@ -139,10 +112,6 @@ public class Order : AggregateRoot<Guid>
         return order;
     }
 
-    /// <summary>
-    /// Marks as paid.
-    /// </summary>
-    /// <param name="paidAtUtc">Date and time for the operation.</param>
     public void MarkAsPaid(DateTime paidAtUtc)
     {
         if (Status != OrderStatus.PendingPayment)
@@ -161,10 +130,6 @@ public class Order : AggregateRoot<Guid>
         AddDomainEvent(new OrderPaidDomainEvent(Id, paidAtUtc));
     }
 
-    /// <summary>
-    /// Marks as expired.
-    /// </summary>
-    /// <param name="expiredAtUtc">Expired at utc.</param>
     public void MarkAsExpired(DateTime expiredAtUtc)
     {
         if (Status != OrderStatus.PendingPayment)
@@ -176,9 +141,6 @@ public class Order : AggregateRoot<Guid>
         AddDomainEvent(new OrderExpiderDomainEvent(Id,expiredAtUtc));
     }
 
-    /// <summary>
-    /// Cancels the operation.
-    /// </summary>
     public void Cancel()
     {
         if (Status == OrderStatus.Paid)

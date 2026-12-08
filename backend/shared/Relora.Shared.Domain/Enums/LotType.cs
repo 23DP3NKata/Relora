@@ -6,9 +6,6 @@ using System.Threading.Tasks;
 
 namespace Relora.Shared.Domain.Enums;
 
-/// <summary>
-/// Represents the lot status enum.
-/// </summary>
 public enum LotStatus
 {
     Draft,

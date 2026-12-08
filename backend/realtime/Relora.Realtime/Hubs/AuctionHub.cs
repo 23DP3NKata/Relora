@@ -2,9 +2,6 @@ using Microsoft.AspNetCore.SignalR;
 
 namespace Relora.Realtime.Hubs;
 
-/// <summary>
-/// Represents the auction hub class.
-/// </summary>
 public sealed class AuctionHub : Hub
 {
     public static string GroupName(Guid auctionId)

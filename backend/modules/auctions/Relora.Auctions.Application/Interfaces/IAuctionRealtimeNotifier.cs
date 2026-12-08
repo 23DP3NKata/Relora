@@ -6,9 +6,6 @@ using System.Threading.Tasks;
 
 namespace Relora.Auctions.Application.Interfaces;
 
-/// <summary>
-/// Represents the i auction realtime notifier interface.
-/// </summary>
 public interface IAuctionRealtimeNotifier
 {
     Task BidPlaced(Guid auctionId, Guid bidderId ,decimal amount, string currency);

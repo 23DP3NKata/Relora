@@ -7,9 +7,6 @@ using System.Threading.Tasks;
 using Relora.Orders.Domain;
 
 namespace Relora.Orders.Application.Interfaces;
-/// <summary>
-/// Represents the i order repository interface.
-/// </summary>
 public interface IOrderRepository
 {
     Task AddOrderAsync(Order order, CancellationToken cancellationToken);

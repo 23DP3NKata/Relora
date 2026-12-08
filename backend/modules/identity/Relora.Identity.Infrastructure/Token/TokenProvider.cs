@@ -14,19 +14,11 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace Relora.Identity.Infrastructure.Token;
 
-/// <summary>
-/// Represents the token provider class.
-/// </summary>
 internal sealed class TokenProvider(IOptions<JwtOptions> options, IRefreshTokenRepository refreshTokenRepository) : ITokenProvider
 {
     private readonly JwtOptions _jwtOptions = options.Value;
     private readonly IRefreshTokenRepository _refreshTokenRepository = refreshTokenRepository;
 
-    /// <summary>
-    /// Performs the generate operation.
-    /// </summary>
-    /// <param name="user">User.</param>
-    /// <returns>The operation result.</returns>
     public string GenerateAccessToken(User user)
     {
         var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtOptions.Secret));

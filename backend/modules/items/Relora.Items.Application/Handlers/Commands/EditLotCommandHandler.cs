@@ -13,9 +13,6 @@ using MediatR;
 
 namespace Relora.Items.Application.Handlers.Commands;
 
-/// <summary>
-/// Represents the edit lot command handler class.
-/// </summary>
 public sealed class EditLotCommandHandler : IRequestHandler<EditLotCommand>
 {
     private readonly ILotRepository _lotRepository;
@@ -25,9 +22,6 @@ public sealed class EditLotCommandHandler : IRequestHandler<EditLotCommand>
     private readonly IMediaUploader _mediaUploader;
     private readonly IClock _clock;
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="EditLotCommandHandler"/> class.
-    /// </summary>
     public EditLotCommandHandler(
         ILotRepository lotRepository,
         ILotCatalogRepository catalogRepository,
@@ -44,9 +38,6 @@ public sealed class EditLotCommandHandler : IRequestHandler<EditLotCommand>
         _clock = clock;
     }
 
-    /// <summary>
-    /// Handles the operation.
-    /// </summary>
     public async Task Handle(EditLotCommand request, CancellationToken cancellationToken)
     {
         var lot = await _lotRepository.GetLotById(request.id, cancellationToken);

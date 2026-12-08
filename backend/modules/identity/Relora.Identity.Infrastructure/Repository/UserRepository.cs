@@ -7,9 +7,6 @@ using Relora.Persistance;
 using Microsoft.EntityFrameworkCore;
 
 namespace Relora.Identity.Infrastructure.Repository;
-/// <summary>
-/// Represents the user repository class.
-/// </summary>
 public class UserRepository(ReloraDbContext context) : IUserRepository
 {
     private readonly ReloraDbContext _context = context;
@@ -29,22 +26,12 @@ public class UserRepository(ReloraDbContext context) : IUserRepository
         await _context.SaveChangesAsync(cancellationToken);
     }
 
-    /// <summary>
-    /// Adds user async.
-    /// </summary>
-    /// <param name="user">User.</param>
-    /// <returns>A task that represents the asynchronous operation.</returns>
     public Task AddUserAsync(User user)
     {
         _context.Users.Add(user);
         return _context.SaveChangesAsync();
     }
 
-    /// <summary>
-    /// Updates user async.
-    /// </summary>
-    /// <param name="user">User.</param>
-    /// <returns>A task that represents the asynchronous operation.</returns>
     public Task UpdateUserAsync(User user)
     {
         _context.Entry(user).Property(value => value.Name).IsModified = true;
@@ -52,22 +39,12 @@ public class UserRepository(ReloraDbContext context) : IUserRepository
         return _context.SaveChangesAsync();
     }
 
-    /// <summary>
-    /// Deletes user async.
-    /// </summary>
-    /// <param name="user">User.</param>
-    /// <returns>A task that represents the asynchronous operation.</returns>
     public Task DeleteUserAsync(User user)
     {
         _context.Users.Remove(user);
         return _context.SaveChangesAsync();
     }
 
-    /// <summary>
-    /// Gets user by email async.
-    /// </summary>
-    /// <param name="email">Email.</param>
-    /// <returns>A task that returns the operation result.</returns>
     public Task<User?> GetUserByEmailAsync(string email)
     {
         return _context.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Email == email);
@@ -78,11 +55,6 @@ public class UserRepository(ReloraDbContext context) : IUserRepository
         return _context.Users.AsNoTracking().FirstOrDefaultAsync(u => u.UserName == username);
     }
 
-    /// <summary>
-    /// Gets user by id async.
-    /// </summary>
-    /// <param name="id">Entity identifier.</param>
-    /// <returns>A task that returns the operation result.</returns>
     public Task<User?> GetUserByIdAsync(Guid id)
     {
         return _context.Users.FindAsync(id).AsTask();

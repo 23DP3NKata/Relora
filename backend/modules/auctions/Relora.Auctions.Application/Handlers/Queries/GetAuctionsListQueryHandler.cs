@@ -15,9 +15,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Relora.Auctions.Application.Handlers.Queries;
 
-/// <summary>
-/// Represents the get auctions list query handler class.
-/// </summary>
 public sealed class GetAuctionsListQueryHandler : IRequestHandler<GetAuctionsListQuery, IReadOnlyList<AuctionListItemDto>>
 {
     private static readonly LotStatus[] PublicLotStatuses =
@@ -35,10 +32,6 @@ public sealed class GetAuctionsListQueryHandler : IRequestHandler<GetAuctionsLis
 
     private readonly ReloraDbContext _context;
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="GetAuctionsListQueryHandler"/> class.
-    /// </summary>
-    /// <param name="context">Context.</param>
     public GetAuctionsListQueryHandler(ReloraDbContext context)
     {
         _context = context;

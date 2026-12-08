@@ -5,9 +5,6 @@ using MediatR;
 
 namespace Relora.Identity.Application.Commands;
 
-/// <summary>
-/// Represents the register command record.
-/// </summary>
 public record RegisterCommand
 (
     [param: Required]

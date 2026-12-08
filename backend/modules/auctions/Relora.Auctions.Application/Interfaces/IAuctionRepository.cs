@@ -8,9 +8,6 @@ using Relora.Auctions.Domain;
 
 namespace Relora.Auctions.Application.Interfaces;
 
-/// <summary>
-/// Represents the i auction repository interface.
-/// </summary>
 public interface IAuctionRepository
 {
     Task<Auction?> GetAuctionById(Guid auctionId, CancellationToken cancellationToken);

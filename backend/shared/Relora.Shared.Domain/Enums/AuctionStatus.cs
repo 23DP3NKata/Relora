@@ -6,9 +6,6 @@ using System.Threading.Tasks;
 
 namespace Relora.Shared.Domain.Enums;
 
-/// <summary>
-/// Represents the auction status enum.
-/// </summary>
 public enum AuctionStatus
 {
     Draft,

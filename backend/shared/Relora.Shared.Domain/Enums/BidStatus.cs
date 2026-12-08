@@ -5,9 +5,6 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Relora.Shared.Domain.Enums;
-/// <summary>
-/// Represents the bid status enum.
-/// </summary>
 public enum BidStatus
 {
     Active,

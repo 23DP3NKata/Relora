@@ -5,9 +5,6 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace Relora.Items.Domain.Enums;
-/// <summary>
-/// Represents the lot condition enum.
-/// </summary>
 public enum LotCondition
 {
     New = 0,

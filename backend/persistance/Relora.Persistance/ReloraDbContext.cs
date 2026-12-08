@@ -9,9 +9,6 @@ using Relora.Support.Domain;
 
 namespace Relora.Persistance;
 
-/// <summary>
-/// Represents the relora db context class.
-/// </summary>
 public sealed class ReloraDbContext : DbContext
 {
     public DbSet<Auction> Auctions => Set<Auction>();
@@ -34,10 +31,6 @@ public sealed class ReloraDbContext : DbContext
     {
     }
         
-    /// <summary>
-    /// Performs the on model creating operation.
-    /// </summary>
-    /// <param name="modelBuilder">Input data for the operation.</param>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(

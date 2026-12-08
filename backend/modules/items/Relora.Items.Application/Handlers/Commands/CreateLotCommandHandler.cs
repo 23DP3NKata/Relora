@@ -11,9 +11,6 @@ using MediatR;
 
 namespace Relora.Items.Application.Handlers.Commands;
 
-/// <summary>
-/// Represents the create lot command handler class.
-/// </summary>
 public sealed class CreateLotCommandHandler : IRequestHandler<CreateLotCommand, Guid>
 {
     private readonly ILotRepository _lotRepository;
@@ -22,9 +19,6 @@ public sealed class CreateLotCommandHandler : IRequestHandler<CreateLotCommand, 
     private readonly ITransactionRunner _transactions;
     private readonly IClock _clock;
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="CreateLotCommandHandler"/> class.
-    /// </summary>
     public CreateLotCommandHandler(
         ILotRepository lotRepository,
         ILotCatalogRepository catalogRepository,
@@ -39,9 +33,6 @@ public sealed class CreateLotCommandHandler : IRequestHandler<CreateLotCommand, 
         _clock = clock;
     }
 
-    /// <summary>
-    /// Handles the operation.
-    /// </summary>
     public async Task<Guid> Handle(CreateLotCommand request, CancellationToken cancellationToken)
     {
         var money = new Money(request.Amount, request.Currency);

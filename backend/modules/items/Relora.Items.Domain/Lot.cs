@@ -5,9 +5,6 @@ using Relora.Shared.Domain.ValueObjects;
 
 namespace Relora.Items.Domain;
 
-/// <summary>
-/// Represents a marketplace lot.
-/// </summary>
 public sealed class Lot : Entity<Guid>
 {
     private readonly List<LotMedia> _media = new();
