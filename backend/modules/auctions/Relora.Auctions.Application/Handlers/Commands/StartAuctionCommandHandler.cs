@@ -1,5 +1,6 @@
 using Relora.Auctions.Application.Commands;
 using Relora.Auctions.Application.Interfaces;
+using Relora.Auctions.Domain;
 using Relora.Items.Application.Interfaces;
 using Relora.Shared.Domain.Enums;
 using Relora.Shared.Domain.Time;
@@ -72,13 +73,30 @@ public sealed class StartAuctionCommandHandler : IRequestHandler<StartAuctionCom
                 "Auction can only be started for a published or unsold lot.");
         }
 
+        // The old auction already has a winner and an expired order, so a relisted lot needs a fresh auction.
+        var isRelist = auction.Status == AuctionStatus.Finished && lot.Status == LotStatus.Unsold;
+
+        if (isRelist)
+        {
+            auction = new Auction(Guid.NewGuid(), lot.Price);
+            auction.AddLot(lot);
+        }
+
         auction.StartAuction(_clock.UtcNow, MapDuration(request.Duration));
 
         lot.List();
         await _transactionRunner.ExecuteAsync(async ct =>
         {
             await _lotRepository.SaveLotAsync(lot, ct);
-            await _auctionRepository.SaveAuctionAsync(auction, ct);
+
+            if (isRelist)
+            {
+                await _auctionRepository.AddAuctionAsync(auction, ct);
+            }
+            else
+            {
+                await _auctionRepository.SaveAuctionAsync(auction, ct);
+            }
         }, cancellationToken);
         await _domainEventHandler.DispatchAsync(auction.DomainEvents, cancellationToken);
         auction.ClearDomainEvents();
