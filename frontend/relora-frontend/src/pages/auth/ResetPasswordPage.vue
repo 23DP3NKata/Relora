@@ -8,6 +8,7 @@ import Button from '@/components/ui/button/Button.vue'
 import PasswordInput from '@/components/inputs/PasswordInput.vue'
 import { useLocalePath } from '@/composables/useLocalePath'
 import { useAuthStore } from '@/stores/authStore'
+import { isPasswordLengthOk } from '@/composables/useAuthValidation'
 
 const route = useRoute()
 const router = useRouter()
@@ -25,7 +26,7 @@ const handleSubmit = async (): Promise<void> => {
   if (isSubmitting.value) return
 
   errors.form = ''
-  errors.password = values.password.length < 6 ? t('auth.passwordLength') : ''
+  errors.password = !isPasswordLengthOk(values.password) ? t('auth.passwordLength') : ''
   errors.confirmPassword = values.confirmPassword !== values.password ? t('auth.passwordMismatch') : ''
   if (errors.password || errors.confirmPassword) return
 
