@@ -12,7 +12,7 @@ public record RegisterCommand
 (
     [param: Required]
     [param: MinLength(3)]
-    [param: MaxLength(50)]
+    [param: MaxLength(20)]
     string username,
 
     [param: Required]
@@ -22,11 +22,11 @@ public record RegisterCommand
 
     [param: Required]
     [param: MinLength(8)]
-    [param: MaxLength(128)]
+    [param: MaxLength(72)]
     string password,
 
     [param: Required]
     [param: MinLength(8)]
-    [param: MaxLength(128)]
+    [param: MaxLength(72)]
     string confirmPassword
 ) : IRequest;
