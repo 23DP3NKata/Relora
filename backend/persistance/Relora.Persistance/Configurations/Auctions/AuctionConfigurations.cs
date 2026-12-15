@@ -32,8 +32,7 @@ public sealed class AuctionConfiguration : IEntityTypeConfiguration<Auction>
         builder.Property(a => a.LotId)
             .IsRequired();
 
-        builder.HasIndex(a => a.LotId)
-            .IsUnique();
+        builder.HasIndex(a => a.LotId);
 
         builder.OwnsOne(a => a.CurrentPrice, money =>
         {
@@ -55,8 +54,8 @@ public sealed class AuctionConfiguration : IEntityTypeConfiguration<Auction>
             .UsePropertyAccessMode(PropertyAccessMode.Field);
 
         builder.HasOne<Relora.Items.Domain.Lot>()
-            .WithOne()
-            .HasForeignKey<Auction>(a => a.LotId)
+            .WithMany()
+            .HasForeignKey(a => a.LotId)
             .OnDelete(DeleteBehavior.Restrict);
     }
 }

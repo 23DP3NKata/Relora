@@ -2,6 +2,11 @@ import { nextTick, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import axios from 'axios'
 
+// same limits as the server: 8 characters, max 72 UTF-8 bytes
+export function isPasswordLengthOk(password: string) {
+  return password.length >= 8 && new TextEncoder().encode(password).length <= 72
+}
+
 export function useAuthValidation(values: Record<string, string>) {
   const { t } = useI18n()
   const errors = reactive<Record<string, string>>({})
@@ -19,7 +24,7 @@ export function useAuthValidation(values: Record<string, string>) {
       else if (value.trim().length < 3 || value.trim().length > 20) key = 'usernameLength'
     } else if (field === 'password') {
       if (!value.trim()) key = 'passwordRequired'
-      else if (value.length < 6) key = 'passwordLength'
+      else if ('confirmPassword' in values && !isPasswordLengthOk(value)) key = 'passwordLength'
     } else if (field === 'confirmPassword') {
       if (!value) key = 'confirmRequired'
       else if (value !== values.password) key = 'passwordMismatch'

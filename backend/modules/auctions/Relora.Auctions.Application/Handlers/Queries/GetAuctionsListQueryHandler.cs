@@ -55,6 +55,9 @@ public sealed class GetAuctionsListQueryHandler : IRequestHandler<GetAuctionsLis
         var query = _context.Auctions
             .AsNoTracking()
             .Where(auction => auction.LotId.HasValue)
+            // A relisted lot has several auctions, show only the latest one
+            .Where(auction => !_context.Auctions.Any(other =>
+                other.LotId == auction.LotId && other.StartDate > auction.StartDate))
             .Join(
                 _context.Lots.AsNoTracking(),
                 auction => auction.LotId!.Value,

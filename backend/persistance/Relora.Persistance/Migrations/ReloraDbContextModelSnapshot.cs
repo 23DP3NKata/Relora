@@ -50,8 +50,7 @@ namespace Relora.Persistance.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LotId")
-                        .IsUnique();
+                    b.HasIndex("LotId");
 
                     b.ToTable("auctions", (string)null);
                 });
@@ -790,8 +789,8 @@ namespace Relora.Persistance.Migrations
             modelBuilder.Entity("Relora.Auctions.Domain.Auction", b =>
                 {
                     b.HasOne("Relora.Items.Domain.Lot", null)
-                        .WithOne()
-                        .HasForeignKey("Relora.Auctions.Domain.Auction", "LotId")
+                        .WithMany()
+                        .HasForeignKey("LotId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 

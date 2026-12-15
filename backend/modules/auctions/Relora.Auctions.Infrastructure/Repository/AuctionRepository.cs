@@ -38,7 +38,9 @@ public class AuctionRepository : IAuctionRepository
     public async Task<Auction?> GetAuctionByLotId(Guid lotId, CancellationToken cancellationToken)
     {
         return await _context.Auctions
-            .FirstOrDefaultAsync(a => a.LotId == lotId, cancellationToken);
+            .Where(a => a.LotId == lotId)
+            .OrderByDescending(a => a.StartDate)
+            .FirstOrDefaultAsync(cancellationToken);
     }
 
     /// <summary>
