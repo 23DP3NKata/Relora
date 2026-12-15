@@ -261,6 +261,7 @@
         "enterBidAmount": "Saisir le montant de l'offre",
         "placingBid": "Envoi...",
         "signInToBid": "Connectez-vous pour placer une offre.",
+        "ownLotBid": "Vous ne pouvez pas enchérir sur votre propre lot.",
         "bidActiveOnly": "Les offres sont possibles uniquement quand l'enchere est active.",
         "biddingUnavailable": "Les offres sont actuellement indisponibles.",
         "validBidRequired": "Veuillez saisir un montant d'offre valide.",

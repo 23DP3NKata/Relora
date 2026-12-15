@@ -261,6 +261,7 @@
         "enterBidAmount": "Gebotsbetrag eingeben",
         "placingBid": "Wird geboten...",
         "signInToBid": "Melden Sie sich an, um zu bieten.",
+        "ownLotBid": "Sie können nicht auf Ihr eigenes Los bieten.",
         "bidActiveOnly": "Bieten ist nur moeglich, wenn die Auktion aktiv ist.",
         "biddingUnavailable": "Bieten ist derzeit nicht verfuegbar.",
         "validBidRequired": "Bitte geben Sie einen gueltigen Gebotsbetrag ein.",

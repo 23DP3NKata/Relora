@@ -123,6 +123,7 @@ const isAuctionActive = computed(
 const canBid = computed(
   () =>
     isAuthenticated.value &&
+    !isOwner.value &&
     !!auction.value?.auctionId &&
     isAuctionActive.value,
 )
@@ -1438,6 +1439,13 @@ onBeforeUnmount(() => {
               class="mt-3 text-xs text-muted-foreground"
             >
               {{ $t('lot.signInToBid') }}
+            </p>
+
+            <p
+              v-else-if="isOwner"
+              class="mt-3 text-xs text-muted-foreground"
+            >
+              {{ $t('lot.ownLotBid') }}
             </p>
 
             <p
